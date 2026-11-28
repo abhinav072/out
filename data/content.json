@@ -15,13 +15,13 @@
   },
   "seo": {
     "home_title": "Abhinav Singh — Photographer & Filmmaker",
-    "home_description": "Fashion, events, street, architecture and landscape photography and films by Abhinav Singh, based in Prayagraj, India.",
+    "home_description": "Fashion, event, street, architecture and landscape photography, films and video edits by Abhinav Singh.",
     "portfolio_title": "Portfolio — Abhinav Singh",
     "portfolio_description": "Fashion, landscape, street, architecture and event photography by Abhinav Singh.",
     "videography_title": "Videography — Abhinav Singh",
     "videography_description": "Films, trailers, teasers and short-form edits directed, shot and edited by Abhinav Singh.",
     "about_title": "About — Abhinav Singh",
-    "about_description": "Abhinav Singh is a photographer and filmmaker based in Prayagraj, India.",
+    "about_description": "Abhinav Singh takes photos and makes videos: fashion, events, street, places, and video editing.",
     "contact_title": "Contact — Abhinav Singh",
     "contact_description": "Book a shoot or start a collaboration with photographer and filmmaker Abhinav Singh."
   },
@@ -33,10 +33,10 @@
     "strip_end_title": "See the full portfolio",
     "strip_end_sub": "Fashion · Landscape · Street · Architecture · Events",
     "intro_label": "Introduction",
-    "intro_lead": "Photographer and filmmaker based in Prayagraj, India.",
-    "intro_body": "Fashion, live events, streets, architecture and landscapes — photographed for the feeling as much as the frame.",
-    "fact1_label": "Based in",
-    "fact1": "Prayagraj, India — travelling across the country",
+    "intro_lead": "Photographer, filmmaker and video editor.",
+    "intro_body": "I shoot fashion, events, streets and places, and edit photos and videos myself. Happy to travel for work.",
+    "fact1_label": "Works",
+    "fact1": "Across India, happy to travel",
     "fact2_label": "Shoots",
     "fact2": "Fashion · Events · Street · Landscape · Architecture",
     "fact3_label": "Also",
@@ -52,7 +52,7 @@
     "edit_label": "The edit",
     "edit_sub": "Before / after",
     "edit_title": "From capture to finished photograph.",
-    "edit_body": "Every image is carefully edited and colour-graded to bring out its light, depth and mood. Drag across the frame to compare.",
+    "edit_body": "I edit and colour every photo myself. Drag the line to see the original next to the final.",
     "cta_label": "Available for commissions & collaborations",
     "cta_title": "Let’s work together.",
     "cta_button": "Book a shoot"
@@ -72,38 +72,38 @@
     "play": "Play film"
   },
   "about": {
-    "lead": "I’m Abhinav Singh, a photographer and filmmaker based in Prayagraj, India.",
-    "body": "I photograph fashion, live events, streets, architecture and landscapes, and direct, shoot and edit short films. My work is about light, people and place — moments that tell a story and still feel alive long after they’re captured.",
-    "available": "I’m available for commissions and collaborations.",
+    "lead": "Hi, I’m Abhinav. I take photos and make videos.",
+    "body": "Most of my work right now is fashion: shoots with models and designers, in studios, hotels and sometimes out on the street. I also shoot college fests, concerts and events. When I travel, I end up photographing old buildings, the ghats, mountains, whatever catches my eye. I edit everything myself, photos and videos.",
+    "available": "If you’ve got a shoot in mind, or just an idea you want to talk through, message me.",
     "available_link": "Get in touch",
     "services_label": "Services",
     "services": [
       {
         "name": "Fashion",
-        "text": "Editorial, lookbook and portrait shoots for designers, labels and models."
+        "text": "Editorials, lookbooks and portfolio shoots for models, designers and small labels."
       },
       {
-        "name": "Events & concerts",
-        "text": "Concerts, performances and festivals, from soundcheck to encore."
+        "name": "Events",
+        "text": "College fests, concerts and launches. I’ll be in the crowd and next to the stage."
       },
       {
-        "name": "Street & documentary",
-        "text": "Candid stories of people, rituals and everyday life."
+        "name": "Street",
+        "text": "People and everyday life, wherever I am."
       },
       {
         "name": "Architecture & places",
-        "text": "Heritage sites, buildings and landscapes, with care for light and line."
+        "text": "Buildings, heritage sites and landscapes."
       },
       {
-        "name": "Films & video",
-        "text": "Trailers, teasers, event films and short-form edits — directed, shot and edited."
+        "name": "Video",
+        "text": "Event films, teasers and reels. I can shoot and edit, or just edit your footage."
       }
     ],
     "video_label": "Videography",
-    "video_text": "I direct, shoot and edit films and short-form edits — trailers, teasers, event films and reels.",
+    "video_text": "I shoot and edit event films, teasers and reels, and I also edit footage shot by others.",
     "video_link": "Watch the films",
     "edit_label": "The edit",
-    "edit_text": "Every image is carefully edited and colour-graded. Drag across to compare the original captures with the finished photographs."
+    "edit_text": "I edit and colour every photo myself. Drag the line to see the original next to the final."
   },
   "contact_page": {
     "title": "Let’s work together.",

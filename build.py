@@ -354,7 +354,6 @@ def page_contact():
       <ul class="dl">
         <li><span class="caps">Email</span><a href="mailto:{esc(EMAIL)}" data-edit="contact.email" data-kind="email">{esc(EMAIL)}</a></li>
         <li><span class="caps">Phone</span><a href="tel:{esc(TEL)}" data-edit="contact.phone" data-kind="phone">{esc(PHONE)}</a></li>
-        <li><span class="caps">Based in</span>{ed("contact.address")}</li>
         <li><span class="caps">Social</span><span><a class="link" href="{t("contact.instagram")}" target="_blank" rel="noopener">Instagram</a> &nbsp; <a class="link" href="{t("contact.pinterest")}" target="_blank" rel="noopener">Pinterest</a> &nbsp; <a class="link" href="{t("contact.facebook")}" target="_blank" rel="noopener">Facebook</a></span></li>
       </ul>
     </div>
