@@ -73,6 +73,7 @@ def head(page, extra_class="", extra_fonts="", base=""):
 <html lang="en"{cls}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="google-site-verification" content="1Zy_to1BNh0-U6yz4crdvYc9_T0sBua7ogd95A7vw4o">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{SITE_URL}/{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{t('site.name')} — {t('site.tagline')}">
