@@ -5,7 +5,7 @@ Run:  python3 build.py            (GitHub Actions runs this on every push)
 Edit: change data/content.json, data/photos.json, data/films.json, data/shorts.json
       — by hand, or from the site's edit mode (add #edit to any page address).
 """
-import html, json, os, shutil
+import datetime, html, json, os, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -77,7 +77,9 @@ def head(page, extra_class="", extra_fonts="", base=""):
 <link rel="canonical" href="{SITE_URL}/{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{t('site.name')} — {t('site.tagline')}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{SITE_URL}/{path}"><meta property="og:image" content="{SITE_URL}/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="{SITE_URL}/{path}"><meta property="og:image" content="{SITE_URL}/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(t('site.name'))} — photographer, filmmaker and video editor">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">{structured_data() if page == "home" else ""}
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500{extra_fonts}&display=swap">
@@ -374,6 +376,7 @@ def page_contact():
 def page_404():
     pic = img("v1742843706/IMG_6744_1_nzldhi.jpg", "f_auto,q_auto,w_1000,c_fill,ar_4:5,g_auto")
     h = head("home", base="/").replace(f"<title>{esc(get('seo.home_title'))}</title>", f"<title>Page not found — {t('site.name')}</title>")
+    h = h.replace(structured_data(), "").replace('<meta name="theme-color"', '<meta name="robots" content="noindex"><meta name="theme-color"', 1)
     return h + bar("", base="/") + f'''
 <main class="quiet">
   <div><span class="caps muted">404</span>{ed("notfound.title", "h1")}{ed("notfound.text", "p")}<a class="link" href="/">Back to home</a> &nbsp;&nbsp; <a class="link" href="/portfolio.html">Portfolio</a></div>
@@ -392,6 +395,32 @@ def data_js():
             "window.cld = function (path, w) { return \"https://res.cloudinary.com/ddw247yht/image/upload/f_auto,q_auto,w_\" + w + \",c_limit/\" + path; };\n")
 
 
+def structured_data():
+    """schema.org Person + WebSite, so Google connects the site, the name and the social profiles."""
+    socials = [get(k) for k in ("contact.instagram", "contact.pinterest", "contact.facebook") if get(k)]
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": get("site.name"),
+         "inLanguage": "en", "publisher": {"@id": SITE_URL + "/#person"}},
+        {"@type": "Person", "@id": SITE_URL + "/#person", "name": get("site.name"), "url": SITE_URL + "/",
+         "jobTitle": "Photographer, filmmaker and video editor",
+         "image": img("v1770736883/IMG20260109101207.jpg_qc0ach.webp", "c_crop,w_2304,h_2880,x_0,y_380/w_800,h_1000,c_fill,f_jpg,q_auto"),
+         "email": "mailto:" + EMAIL, "sameAs": socials,
+         "knowsAbout": ["Fashion photography", "Event photography", "Street photography", "Architecture photography",
+                        "Landscape photography", "Videography", "Video editing"]}]}
+    js = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f'\n<script type="application/ld+json">{js}</script>'
+
+
+def seo_files():
+    """sitemap.xml lists the pages for search engines; robots.txt points them to it."""
+    today = datetime.date.today().isoformat()
+    pages = [("", "1.0"), ("portfolio.html", "0.9"), ("videography.html", "0.8"), ("about.html", "0.7"), ("contact.html", "0.6")]
+    urls = "".join(f"  <url><loc>{SITE_URL}/{p}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n" for p, pr in pages)
+    sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+    robots = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    return {"sitemap.xml": sitemap, "robots.txt": robots}
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -407,6 +436,9 @@ def main():
             f.write(src)
     with open(os.path.join(OUT, "assets", "js", "data.js"), "w", encoding="utf-8") as f:
         f.write(data_js())
+    for name, text in seo_files().items():
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+            f.write(text)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print("Built", len(pages), "pages into _site/:", ", ".join(n + ".html" for n in pages))
 
