@@ -44,7 +44,7 @@
     ".ed-btn.pri{background:#1b1b1b;color:#fff}.ed-btn:disabled{opacity:.4;cursor:default}.ed-btn.danger{border-color:#b3261e;color:#b3261e}" +
     "[data-edit].ed-on{outline:1px dashed #b9b2a8;outline-offset:3px;cursor:text;min-width:1ch}[data-edit].ed-on:hover{outline-color:#1b1b1b}[data-edit].ed-on:focus{outline:1.5px solid #1b1b1b;background:rgba(255,236,170,.25)}" +
     "[data-edit].ed-bad{outline:1.5px solid #b3261e!important}" +
-    ".ed-modal{position:fixed;inset:0;z-index:510;background:rgba(250,249,247,.96);display:grid;place-items:center;padding:20px;font:400 15px/1.5 Jost,system-ui,sans-serif;color:#1b1b1b}" +
+    ".ed-modal{position:fixed;inset:0;z-index:530;background:rgba(250,249,247,.96);display:grid;place-items:center;overflow:auto;padding:20px;font:400 15px/1.5 Jost,system-ui,sans-serif;color:#1b1b1b}" +
     ".ed-card{width:min(520px,100%);background:#fff;border:1px solid #e3dfd8;padding:28px;display:grid;gap:14px;max-height:90vh;overflow:auto}" +
     ".ed-card h2{margin:0;font-weight:400;font-size:26px}.ed-card p{margin:0;color:#6f6a63;font-size:14px}" +
     ".ed-f{display:grid;gap:4px}.ed-f label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6f6a63}" +
@@ -61,7 +61,7 @@
     ".ed-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ed-chk{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#6f6a63}.ed-chk label{display:flex;gap:5px;align-items:center;cursor:pointer}" +
     ".ed-mini{font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #d6d1c9;background:#fff;padding:5px 8px;cursor:pointer;color:#1b1b1b}.ed-mini:hover{border-color:#1b1b1b}.ed-mini.danger{color:#b3261e}" +
     ".ed-prog{height:2px;background:#efece7;margin-top:4px}.ed-prog i{display:block;height:100%;width:0;background:#1b1b1b;transition:width .2s}" +
-    "@media(max-width:640px){.ed-bar{bottom:8px;padding:6px}.ed-bar .st{min-width:0;width:100%;text-align:center}.ed-two{grid-template-columns:1fr}}";
+    "@media(max-width:640px){.ed-modal{place-items:start center;padding:12px}.ed-bar{left:8px;right:8px;bottom:8px;transform:none;max-width:none;padding:6px;gap:5px}.ed-bar .st{min-width:0;width:100%;text-align:center;font-size:12px;padding:0 4px}.ed-bar .ed-btn{flex:1 1 auto;padding:9px 6px;font-size:11px;letter-spacing:.1em}.ed-drawer{padding-bottom:104px}body:has(.ed-bar){padding-bottom:110px}.ed-two{grid-template-columns:1fr}}";
   document.head.appendChild(h("style", { text: css }));
 
   /* ---------------- crypto (key stays encrypted at rest) ---------------- */
