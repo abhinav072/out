@@ -37,3 +37,9 @@ cd _site && python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Hosting
+
+The live site (theabhinavsingh.com) is deployed by Vercel from the `master` branch of this repository.
+Vercel runs `python3 build.py` and serves the `_site` folder (see `vercel.json`). Every save in edit mode
+commits to `master`, so the live site updates automatically within a minute or two.
