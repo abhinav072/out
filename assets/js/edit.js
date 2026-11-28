@@ -443,6 +443,14 @@
         if (URLCHK(v)) setKey(c, f[0], v.trim());
       }), msg]));
     });
+    // other text that isn't directly clickable on the page
+    [["site.name", "Your name (top bar, titles)"], ["site.location", "Location (phone menu, homepage photo label)"],
+     ["portfolio.selected_label", "Portfolio — name of the first filter"], ["videography.films_label", "Videography — films heading"],
+     ["videography.shorts_label", "Videography — short-form heading"]].forEach(function (f) {
+      body.appendChild(h("div", { class: "ed-f", style: "margin:12px 0 0" }, [h("label", { text: f[1] }), inp(getKey(c, f[0]), function (v) { if (v.trim()) setKey(c, f[0], v.trim()); })]));
+    });
+    body.appendChild(h("div", { class: "ed-f", style: "margin:12px 0 0" }, [h("label", { text: "Contact form — types of work (comma separated)" }),
+      inp((c.contact_page.work_types || []).join(", "), function (v) { var l = v.split(",").map(function (s) { return s.trim(); }).filter(Boolean); if (l.length) c.contact_page.work_types = l; })]));
     ["home", "portfolio", "videography", "about", "contact"].forEach(function (pg) {
       body.appendChild(h("div", { class: "ed-f", style: "margin:18px 0 6px" }, [h("label", { text: pg.charAt(0).toUpperCase() + pg.slice(1) + " — Google title" }), inp(c.seo[pg + "_title"], function (v) { c.seo[pg + "_title"] = v; })]));
       body.appendChild(h("div", { class: "ed-f" }, [h("label", { text: "Google description" }), inp(c.seo[pg + "_description"], function (v) { c.seo[pg + "_description"] = v; }, { maxlength: "170" })]));
