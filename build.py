@@ -284,22 +284,26 @@ def page_videography():
             f'<img src="{VID}so_1,w_540,f_auto,q_auto/{s["src"]}.jpg" alt="{esc(s["title"])}" loading="lazy"><i class="vplay" aria-hidden="true">{PLAY}</i></div>'
             f'<figcaption>{esc(s["title"])}<span>{esc(s.get("kind", "Reel"))}</span></figcaption></figure>'
             for s in SHORTS)
-    else:  # until the first short-form edits are added
-        shorts = "".join(
-            f'<figure class="short"><div class="vframe ph-box"><span>Short-form video</span><i class="vplay" aria-hidden="true">{PLAY}</i></div>'
-            f'<figcaption>Short edit {i:02d}<span>Reel</span></figcaption></figure>' for i in range(1, 9))
+    # the short-form section (and its tab) only appears once there are short-form videos;
+    # add them in edit mode or in data/shorts.json and it shows up automatically
+    tabs = ""
+    short_sec = ""
+    if SHORTS:
+        tabs = (f'<nav class="vtabs caps"><a href="#films" data-edit="videography.films_label">{t("videography.films_label")}</a>'
+                f'<a href="#short" data-edit="videography.shorts_label">{t("videography.shorts_label")}</a></nav>')
+        short_sec = f'''
+  <section id="short" class="vsec">
+    <div class="shead"><span class="caps">{t("videography.shorts_label")}</span>{ed("videography.shorts_sub", cls="caps muted")}</div>
+    <div class="shorts">{shorts}</div>
+  </section>'''
     return head("videography") + bar("Videography") + f'''
 <main class="page">
-  <div class="page-head">{ed("videography.title", "h1")}<nav class="vtabs caps"><a href="#films" data-edit="videography.films_label">{t("videography.films_label")}</a><a href="#short" data-edit="videography.shorts_label">{t("videography.shorts_label")}</a></nav></div>
+  <div class="page-head">{ed("videography.title", "h1")}{tabs}</div>
   <section id="films" class="vsec">
     <div class="shead"><span class="caps">{t("videography.films_label")}</span>{ed("videography.films_sub", cls="caps muted")}</div>
     <div class="films-list">{films}
     </div>
-  </section>
-  <section id="short" class="vsec">
-    <div class="shead"><span class="caps">{t("videography.shorts_label")}</span>{ed("videography.shorts_sub", cls="caps muted")}</div>
-    <div class="shorts">{shorts}</div>
-  </section>
+  </section>{short_sec}
 </main>
 {foot("Videography")}
 <div class="vlb" id="vlb" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="caps vlb-x" type="button">Close</button><video controls playsinline></video></div>
