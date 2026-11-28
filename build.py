@@ -179,7 +179,7 @@ def page_home():
         for f in FILMS[:2])
     before, after = "v1742964206/Before_wd7ubm.jpg", "v1742964213/After_jahjvd.jpg"
     cine = img("v1770736883/ABS02050_w8pfaw.webp", "f_auto,q_auto,w_2400")
-    portrait = img("v1744039751/ABS09606-foto_itaa9d.png", "c_crop,w_0.7,h_0.7,g_center/w_1100,h_1375,c_fill,f_auto,q_auto")
+    portrait = img("v1770736883/IMG20260109101207.jpg_qc0ach.webp", "c_crop,w_2304,h_2880,x_0,y_380/w_1100,h_1375,c_fill,f_auto,q_auto")
     # small photos set into the introduction sentence: you, a fashion frame, an event frame
     _f = next((p for p in PHOTOS if p["cat"] == "Fashion" and p.get("src")), None)
     _e = next((p for p in by("featured") if p["cat"] == "Event"), None) or next((p for p in PHOTOS if p["cat"] == "Event" and p.get("src")), None)
@@ -312,7 +312,7 @@ def page_videography():
 
 # ---------------------------------------------------------------- ABOUT
 def page_about():
-    portrait = img("v1744039751/ABS09606-foto_itaa9d.png", "c_crop,w_0.7,h_0.7,g_center/w_1000,h_1250,c_fill,f_auto,q_auto")
+    portrait = img("v1770736883/IMG20260109101207.jpg_qc0ach.webp", "c_crop,w_2304,h_2880,x_0,y_380/w_1000,h_1250,c_fill,f_auto,q_auto")
     services = "".join(
         f'<li><span class="n">{i + 1:02d}</span><b data-edit="about.services.{i}.name">{esc(s["name"])}</b><span class="d muted" data-edit="about.services.{i}.text">{esc(s["text"])}</span></li>'
         for i, s in enumerate(C["about"]["services"]))
