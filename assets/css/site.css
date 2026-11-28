@@ -452,7 +452,7 @@ html.rt-arrive.rt-go body::before, html.rt-arrive.rt-go body::after { opacity: 0
 .sr circle { fill: #fff; stroke: #cfc9c1; stroke-width: 1; transition: fill .3s, stroke .3s; }
 .sr circle.on { fill: #8f8980; stroke: #8f8980; }
 
-/* ===== Portfolio: flowing filters + hover focus ===== */
+/* ===== Portfolio: flowing filters + hover zoom ===== */
 .filters { position: relative; padding-bottom: 12px; }
 .fwave { position: absolute; left: 0; bottom: 0; height: 8px; width: 30px; overflow: visible; pointer-events: none;
   transition: transform .7s cubic-bezier(.22, 1, .36, 1), width .7s cubic-bezier(.22, 1, .36, 1); }
@@ -463,10 +463,9 @@ html.rt-arrive.rt-go body::before, html.rt-arrive.rt-go body::after { opacity: 0
 .jitem .cap em { font-style: normal; opacity: .7; margin-right: 8px; letter-spacing: .08em; }
 .jitem.ph-box .cap { color: #8f8980; background: none; }
 @media (hover: hover) and (pointer: fine) {
-  .jitem { transition: opacity .45s ease, filter .45s ease, transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s ease; }
-  .jgrid:has(.jitem:hover) .jitem:not(:hover) { opacity: .38; filter: grayscale(.55); }
-  .jitem:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .45); z-index: 2; }
-  .jitem:hover img { opacity: 1; }
+  /* hover: a slow, quiet zoom inside the frame; the other photos stay as they are */
+  .jitem img { transition: opacity .4s, transform 1.4s cubic-bezier(.22, 1, .36, 1); }
+  .jitem:hover img { transform: scale(1.045); }
   .jitem.ph-box:hover .cap { opacity: 1; }
 }
 
