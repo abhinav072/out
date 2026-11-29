@@ -129,6 +129,12 @@
   }
   if (document.readyState === "complete") setupScrollRiver(); else window.addEventListener("load", setupScrollRiver);
 
+  /* ---------- WhatsApp button: stays out of the way of the homepage filmstrip arrows ---------- */
+  var stripFoot = document.querySelector(".home > .foot");
+  if (stripFoot && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { root.classList.toggle("wa-off", es[0].isIntersecting); }).observe(stripFoot);
+  }
+
   /* ---------- Footer: the river line draws in; back to top scrolls smoothly ---------- */
   var ft = document.querySelector(".sitefoot");
   if (ft) {

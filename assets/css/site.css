@@ -733,6 +733,7 @@ html.rt-arrive.rt-go body::before, html.rt-arrive.rt-go body::after { opacity: 0
 @keyframes wa-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 /* stay out of the way: during the opening animation, in the phone menu, the photo/video viewers and edit mode */
 .has-intro:not(.ready) .wa-fab, body:has(.mnav:not([hidden])) .wa-fab, body:has(.lb:not([hidden])) .wa-fab, body:has(.vlb:not([hidden])) .wa-fab, body:has(.ed-bar) .wa-fab { animation: none; opacity: 0; visibility: hidden; pointer-events: none; }
+.wa-off .wa-fab { animation: none; opacity: 0; transform: translateY(12px); pointer-events: none; }
 @media (max-width: 640px) {
   .wa-fab { right: 14px; bottom: 14px; width: 52px; height: 52px; padding: 0; justify-content: center; }
   .wa-fab span { display: none; }
