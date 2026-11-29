@@ -6,7 +6,7 @@
   function f(v) { return v.toFixed(1); }
 
   /* ---------- 1. River page transitions: an ink wave with a river edge ---------- */
-  var PAGES = { "index.html": "Home", "portfolio.html": "Portfolio", "videography.html": "Videography", "about.html": "About", "contact.html": "Contact" };
+  var PAGES = { "index.html": "Home", "portfolio.html": "Portfolio", "videography.html": "Videography", "about.html": "About", "contact.html": "Contact", "stories.html": "Stories", "story-corset-edit.html": "The Corset Edit", "story-sangam-mornings.html": "Sangam Mornings", "story-under-the-lights.html": "Under the Lights" };
   var ORDER = ["index.html", "portfolio.html", "videography.html", "about.html", "contact.html"];
   var rt = document.createElement("div");
   rt.className = "rt";

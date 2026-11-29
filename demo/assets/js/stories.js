@@ -7,25 +7,29 @@
   var hxs = Array.prototype.slice.call(document.querySelectorAll(".hx"));
   if (!hxs.length) return;
   var wide = window.matchMedia("(min-width: 821px)");
+  // on: larger screens always; on phones only where the page asks for it (Stories page and each story)
+  function on(s) { return wide.matches || s.classList.contains("hx-always"); }
   function layout() {
     hxs.forEach(function (s) {
       var track = s.querySelector(".hx-track");
-      if (!wide.matches) { s.style.height = ""; return; }
+      if (!on(s)) { s.style.height = ""; s.style.removeProperty("--hxh"); return; }
       s._dist = Math.max(0, track.scrollWidth - window.innerWidth);
-      s.style.height = (window.innerHeight + s._dist) + "px";
+      var hh = (window.innerHeight + s._dist) + "px";
+      s.style.height = hh; s.style.setProperty("--hxh", hh);
     });
     tick();
   }
   function tick() {
-    if (!wide.matches) return;
     hxs.forEach(function (s) {
+      if (!on(s)) return;
       var r = s.getBoundingClientRect(), d = s._dist || 1;
       var p = Math.max(0, Math.min(1, -r.top / d));
       var track = s.querySelector(".hx-track");
-      track.style.transform = "translate3d(" + (-p * d).toFixed(1) + "px,0,0)";
+      var tx = "translate3d(" + (-p * d).toFixed(1) + "px,0,0)";
+      track.style.transform = tx; track.style.setProperty("--tx", tx);
       var bar = s.querySelector(".hx-bar i"); if (bar) bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
       s.classList.toggle("moved", p > 0.02);
-      if (reduce) return;
+      if (reduce || !wide.matches) return;
       // gentle depth: each photo drifts a little inside its frame as it travels
       Array.prototype.forEach.call(track.querySelectorAll(".hx-ph img"), function (img) {
         var b = img.parentNode.getBoundingClientRect(), c = (b.left + b.width / 2 - window.innerWidth / 2) / window.innerWidth;
