@@ -167,22 +167,59 @@
   layout(false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveWave(false); });
 
-  // lightbox
-  var lb = document.getElementById("lb"), lbi = document.getElementById("lbi"), lbt = document.getElementById("lbt"), lbn = document.getElementById("lbn");
-  var at = 0;
+  // lightbox: every photo sits in a row; swipe on phones, Previous / Next or the arrow keys anywhere
+  var lb = document.getElementById("lb"), stage = document.getElementById("lbs"), lbt = document.getElementById("lbt"), lbn = document.getElementById("lbn");
+  var bp = document.getElementById("lbp"), bn = document.getElementById("lbnx");
+  var at = -1, aim = -1, shown = [], pushed = false, big = Math.min(innerWidth, 2000) * (window.devicePixelRatio || 1) > 1500;
   function real() { return list.filter(function (p) { return !p.ph; }); }
-  function show(n) {
-    var r = real(); at = (n + r.length) % r.length; var p = r[at];
-    lbi.src = cld(p.src, 2000);
-    lbt.innerHTML = esc(p.title) + ' <span class="muted">— ' + (lab[p.cat] || p.cat) + "</span>";
-    lb.hidden = false;
+  function load(n) {
+    var sl = stage.children[n]; if (!sl || sl._done) return; sl._done = true;
+    var img = sl.querySelector("img"), p = shown[n];
+    img.onload = function () { img.classList.add("in"); };
+    img.src = cld(p.src, 1400);                       // the same size as the grid, so it is usually ready at once
+    if (big) { var hi = new Image(); hi.onload = function () { img.src = hi.src; }; hi.src = cld(p.src, 2000); }
   }
+  function label(n) {
+    if (n === at) return; at = n; var p = shown[n];
+    lbt.innerHTML = esc(p.title) + ' <span class="muted">— ' + (lab[p.cat] || p.cat) + "</span>";
+    lbn.textContent = String(n + 1).padStart(2, "0") + " / " + String(shown.length).padStart(2, "0");
+    bp.disabled = n === 0; bn.disabled = n === shown.length - 1;
+    for (var k = n - 1; k <= n + 2; k++) load(k);
+  }
+  function current() { return Math.round(stage.scrollLeft / (stage.clientWidth || 1)); }
+  function go(n, smooth) {
+    n = Math.max(0, Math.min(shown.length - 1, n));
+    load(n);
+    aim = smooth && !reduce ? n : -1;              // while gliding to a photo, keep its name showing
+    stage.scrollTo({ left: n * stage.clientWidth, behavior: aim >= 0 ? "smooth" : "auto" });
+    label(n);
+  }
+  function open(n) {
+    shown = real(); if (!shown.length) return;
+    stage.innerHTML = shown.map(function (p) { return '<div class="sl"><img alt="' + esc(p.title) + '" decoding="async"></div>'; }).join("");
+    at = -1; lb.hidden = false; document.documentElement.style.overflow = "hidden";
+    go(Math.max(0, n), false);
+    if (!pushed) { try { history.pushState({ lb: 1 }, ""); pushed = true; } catch (e) {} }
+    stage.focus({ preventScroll: true });
+  }
+  function shut() { lb.hidden = true; document.documentElement.style.overflow = ""; stage.innerHTML = ""; }
+  var sraf = 0;
+  ["touchstart", "wheel"].forEach(function (ev) { stage.addEventListener(ev, function () { aim = -1; }, { passive: true }); });
+  stage.addEventListener("scroll", function () { if (!sraf) sraf = requestAnimationFrame(function () { sraf = 0; if (lb.hidden) return; var c = current(); if (aim >= 0 && c !== aim) return; aim = -1; label(c); }); }, { passive: true });
+  addEventListener("resize", function () { if (!lb.hidden && at >= 0) stage.scrollLeft = at * stage.clientWidth; });
+  addEventListener("popstate", function () { if (pushed) { pushed = false; shut(); } });
   grid.addEventListener("click", function (e) {
     var a = e.target.closest("a.jitem"); if (!a) return;
-    e.preventDefault(); show(real().indexOf(list[+a.dataset.k]));
+    e.preventDefault(); open(real().indexOf(list[+a.dataset.k]));
   });
-  document.getElementById("lbx").onclick = function () { lb.hidden = true; };
-  document.getElementById("lbp").onclick = function () { show(at - 1); };
-  document.getElementById("lbnx").onclick = function () { show(at + 1); };
-  if (q.get("open")) show(+q.get("open"));
+  document.getElementById("lbx").onclick = function () { if (pushed) history.back(); else shut(); };
+  bp.onclick = function () { go((aim >= 0 ? aim : current()) - 1, true); };
+  bn.onclick = function () { go((aim >= 0 ? aim : current()) + 1, true); };
+  addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); bn.onclick(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); bp.onclick(); }
+    else if (e.key === "Escape") document.getElementById("lbx").onclick();
+  });
+  if (q.get("open")) open(+q.get("open"));
 })();
