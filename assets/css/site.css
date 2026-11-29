@@ -85,11 +85,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .jitem.ph-box { cursor: default; }
 
 /* Lightbox (light) */
-.lb { position: fixed; inset: 0; z-index: 100; background: #fff; display: grid; grid-template-rows: var(--bar) 1fr var(--bar); }
-.lb .top, .lb .bot { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--g); }
-.lb .stage { min-height: 0; display: grid; place-items: center; padding: 0 var(--g); }
-.lb .stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.lb .bot .nav2 { display: flex; gap: 28px; }
+.lb { position: fixed; inset: 0; z-index: 150; background: #fff; display: grid; grid-template-rows: var(--bar) 1fr var(--bar); }
+.lb .top, .lb .bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 var(--g); }
+.lb .top span { font-size: 12px; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+.lb .bot #lbt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the photos sit side by side: swipe with a finger, or use Previous / Next */
+.lb .stage { min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; outline: none; touch-action: pan-x; }
+.lb .stage::-webkit-scrollbar { display: none; }
+.lb .sl { flex: 0 0 100%; min-width: 0; height: 100%; display: grid; place-items: center; padding: 0 var(--g); scroll-snap-align: center; scroll-snap-stop: always; }
+.lb .sl img { max-width: 100%; max-height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s ease; }
+.lb .sl img.in { opacity: 1; }
+.lb .bot .nav2 { display: flex; flex: none; gap: 28px; }
+.lb .nav2 button { transition: opacity .3s; }
+.lb .nav2 button:disabled { opacity: .25; cursor: default; }
 
 /* About */
 .about { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }

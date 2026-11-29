@@ -271,7 +271,7 @@ def page_portfolio():
 {foot("Portfolio")}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="top"><span class="muted" id="lbn"></span><button class="caps" id="lbx" type="button">Close</button></div>
-  <div class="stage"><img id="lbi" alt=""></div>
+  <div class="stage" id="lbs" tabindex="-1"></div>
   <div class="bot"><span id="lbt"></span><div class="nav2 caps"><button id="lbp" type="button">Previous</button><button id="lbnx" type="button">Next</button></div></div>
 </div>
 ''' + scripts(["gindex", "portfolio"])
