@@ -9,12 +9,17 @@
   var wide = window.matchMedia("(min-width: 821px)");
   // on: larger screens always; on phones only where the page asks for it (Stories page and each story)
   function on(s) { return wide.matches || s.classList.contains("hx-always"); }
+  // steady screen height: phone address bars change window.innerHeight while scrolling, which caused the jitter
+  var probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+  function screenH() { return probe.offsetHeight || window.innerHeight; }
   function layout() {
     hxs.forEach(function (s) {
       var track = s.querySelector(".hx-track");
       if (!on(s)) { s.style.height = ""; s.style.removeProperty("--hxh"); return; }
       s._dist = Math.max(0, track.scrollWidth - window.innerWidth);
-      var hh = (window.innerHeight + s._dist) + "px";
+      var hh = (screenH() + s._dist) + "px";
       s.style.height = hh; s.style.setProperty("--hxh", hh);
     });
     tick();
@@ -39,7 +44,8 @@
   }
   var raf = 0;
   window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; tick(); }); }, { passive: true });
-  window.addEventListener("resize", layout);
+  var lastW = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; layout(); } });
   window.addEventListener("load", layout);
   Array.prototype.forEach.call(document.querySelectorAll(".hx img"), function (img) { if (!img.complete) img.addEventListener("load", layout); });
   layout();
