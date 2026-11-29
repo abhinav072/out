@@ -44,6 +44,7 @@
     ".ed-btn.pri{background:#1b1b1b;color:#fff}.ed-btn:disabled{opacity:.4;cursor:default}.ed-btn.danger{border-color:#b3261e;color:#b3261e}" +
     "[data-edit].ed-on{outline:1px dashed #b9b2a8;outline-offset:3px;cursor:text;min-width:1ch}[data-edit].ed-on:hover{outline-color:#1b1b1b}[data-edit].ed-on:focus{outline:1.5px solid #1b1b1b;background:rgba(255,236,170,.25)}" +
     "[data-edit].ed-bad{outline:1.5px solid #b3261e!important}" +
+    ".ed-pos{display:flex;flex-direction:column;align-items:center;gap:4px}.ed-n{font:500 12px/1 Jost,system-ui,sans-serif;color:#6f6a63;letter-spacing:.06em}" +
     ".ed-modal{position:fixed;inset:0;z-index:530;background:rgba(250,249,247,.96);display:grid;place-items:center;overflow:auto;padding:20px;font:400 15px/1.5 Jost,system-ui,sans-serif;color:#1b1b1b}" +
     ".ed-card{width:min(520px,100%);background:#fff;border:1px solid #e3dfd8;padding:28px;display:grid;gap:14px;max-height:90vh;overflow:auto}" +
     ".ed-card h2{margin:0;font-weight:400;font-size:26px}.ed-card p{margin:0;color:#6f6a63;font-size:14px}" +
@@ -268,8 +269,10 @@
   // keep "home" and "featured" numbered in list order
   function normalise() {
     ["home", "featured"].forEach(function (flag) {
-      var n = 0;
-      data["photos.json"].forEach(function (p) { if (p[flag]) p[flag] = ++n; else delete p[flag]; });
+      var on = data["photos.json"].map(function (p, k) { return [p, k]; }).filter(function (x) { return x[0][flag]; });
+      on.sort(function (a, b) { return (a[0][flag] - b[0][flag]) || (a[1] - b[1]); });
+      data["photos.json"].forEach(function (p) { if (!p[flag]) delete p[flag]; });
+      on.forEach(function (x, n) { x[0][flag] = n + 1; });
     });
     data["photos.json"].forEach(function (p) { if (!p.selected) delete p.selected; });
   }
@@ -315,6 +318,8 @@
   /* ---------------- media drawer ---------------- */
   var drawer = null, tab = "photos", photoFilter = "All";
   function openDrawer(which) {
+    var keep = 0, sameTab = !which || which === tab;
+    if (drawer && sameTab) { var ob = drawer.querySelector(".ed-body"); if (ob) keep = ob.scrollTop; }
     if (which) tab = which;
     if (drawer) drawer.remove();
     var tabs = [["photos", "Photos"], ["films", "Films"], ["shorts", "Short form"], ["site", "Site settings"]];
@@ -328,6 +333,7 @@
       ]), body]);
     document.body.appendChild(drawer);
     ({ photos: renderPhotos, films: renderFilms, shorts: renderShorts, site: renderSite })[tab](body);
+    if (keep) body.scrollTop = keep;
   }
   function changed() { refreshButtons(); }
   function move(arr, i, d) { var j = i + d; if (j < 0 || j >= arr.length) return; var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
@@ -347,8 +353,32 @@
 
   function renderPhotos(body) {
     var list = data["photos.json"];
+    var FLAGS = { Home: "home", Featured: "featured", Selected: "selected" };
+    function shows(p) { return photoFilter === "All" ? true : FLAGS[photoFilter] ? !!p[FLAGS[photoFilter]] : p.cat === photoFilter; }
+    // Homepage and Featured follow their position numbers; every other view follows the list order
+    var NUM = { Home: "home", Featured: "featured" }[photoFilter];
+    function ordered() {
+      var arr = list.filter(shows);
+      if (NUM) arr.sort(function (a, b) { return (a[NUM] - b[NUM]) || (list.indexOf(a) - list.indexOf(b)); });
+      return arr;
+    }
+    function renumber(arr) { arr.forEach(function (x, n) { x[NUM] = n + 1; }); }
+    // move a photo among the photos shown in this view (never swapping with a hidden one)
+    function step(p, d) {
+      var arr = ordered(), k = arr.indexOf(p), q = arr[k + d];
+      if (!q) return;
+      if (NUM) { arr[k] = q; arr[k + d] = p; renumber(arr); return; }
+      var a = list.indexOf(p), b = list.indexOf(q); list[a] = q; list[b] = p;
+    }
+    function toTop(p) {
+      var arr = ordered();
+      if (arr[0] === p) return;
+      if (NUM) { arr.splice(arr.indexOf(p), 1); arr.unshift(p); renumber(arr); return; }
+      list.splice(list.indexOf(p), 1); list.splice(list.indexOf(arr[0]), 0, p);
+    }
     var top = h("div", { class: "ed-row", style: "margin-bottom:12px;justify-content:space-between" }, [
-      sel([["All", "All genres"]].concat(GENRES.map(function (g) { return [g, g === "Event" ? "Events" : g]; })), photoFilter, function (v) { photoFilter = v; openDrawer("photos"); }),
+      sel([["All", "All photos"], ["Home", "Homepage filmstrip"], ["Featured", "Featured (homepage)"], ["Selected", "Portfolio — Selected"]]
+        .concat(GENRES.map(function (g) { return [g, "Genre: " + (g === "Event" ? "Events" : g)]; })), photoFilter, function (v) { photoFilter = v; openDrawer("photos"); }),
       h("button", { class: "ed-btn pri", type: "button", text: "Add photos", onclick: function () {
         pick("image/*", true).then(function (files) {
           files.reduce(function (p, file) {
@@ -356,8 +386,11 @@
               say("Uploading " + file.name + "…");
               return upload(file, "image").then(function (r) {
                 list.unshift({ id: slug(r.public_id.split("/").pop()), src: "v" + r.version + "/" + r.public_id + "." + r.format,
-                  title: file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "), cat: photoFilter === "All" ? "Fashion" : photoFilter,
+                  title: file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "), cat: GENRES.indexOf(photoFilter) > -1 ? photoFilter : "Fashion",
                   ratio: Math.round(r.width / r.height * 100) / 100 });
+                if (photoFilter === "Home") list[0].home = 99;
+                if (photoFilter === "Featured") list[0].featured = 99;
+                if (photoFilter === "Selected") list[0].selected = true;
                 changed(); openDrawer("photos");
               });
             });
@@ -365,18 +398,19 @@
             .catch(function (err) { say(err.message, "err"); });
         });
       } })]);
-    body.appendChild(h("p", { class: "ed-note", text: "Homepage = in the filmstrip. Selected = in the Portfolio’s first view. Featured = the three large photos on the homepage. Order here is the order on the site. Changes appear on the site about a minute after you Save." }));
+    body.appendChild(h("p", { class: "ed-note", text: "To change the order of a place on the site, pick it in the menu below (e.g. Homepage filmstrip), then use ↑ ↓ or Top. The number is the photo’s position there. Homepage = the filmstrip; Featured = the large photos on the homepage (first one is the big one); Selected = the Portfolio’s first view (mixed by genre, Fashion first). Save to publish; the site updates in about a minute." }));
     body.appendChild(top);
-    list.forEach(function (p, i) {
-      if (photoFilter !== "All" && p.cat !== photoFilter) return;
+    ordered().forEach(function (p, n) {
+      var pos = n + 1;
       var prog = h("i"), th = p.src ? h("img", { class: "ed-th", src: cld(p.src, "f_auto,q_auto,w_160,h_200,c_fill"), alt: "" }) : h("div", { class: "ed-th" });
-      body.appendChild(h("div", { class: "ed-item" }, [th, h("div", { class: "ed-fields" }, [
+      body.appendChild(h("div", { class: "ed-item" }, [h("div", { class: "ed-pos" }, [h("span", { class: "ed-n", text: String(pos) }), th]), h("div", { class: "ed-fields" }, [
         h("div", { class: "ed-two" }, [inp(p.title, function (v) { p.title = v; }, { placeholder: p.src ? "Title" : "Placeholder — add a photo" }),
           sel(GENRES.map(function (g) { return [g, g === "Event" ? "Events" : g]; }), p.cat, function (v) { p.cat = v; })]),
         h("div", { class: "ed-chk" }, [chk("Homepage", p.home, function (v) { p.home = v ? 99 : 0; }), chk("Selected", p.selected, function (v) { p.selected = v; }), chk("Featured", p.featured, function (v) { p.featured = v ? 99 : 0; })]),
         h("div", { class: "ed-row" }, [
-          h("button", { class: "ed-mini", type: "button", text: "↑", "aria-label": "Move up", onclick: function () { move(list, i, -1); changed(); openDrawer("photos"); } }),
-          h("button", { class: "ed-mini", type: "button", text: "↓", "aria-label": "Move down", onclick: function () { move(list, i, 1); changed(); openDrawer("photos"); } }),
+          h("button", { class: "ed-mini", type: "button", text: "Top", "aria-label": "Move to the top", onclick: function () { toTop(p); changed(); openDrawer("photos"); } }),
+          h("button", { class: "ed-mini", type: "button", text: "↑", "aria-label": "Move up", onclick: function () { step(p, -1); changed(); openDrawer("photos"); } }),
+          h("button", { class: "ed-mini", type: "button", text: "↓", "aria-label": "Move down", onclick: function () { step(p, 1); changed(); openDrawer("photos"); } }),
           h("button", { class: "ed-mini", type: "button", text: p.src ? "Replace" : "Add photo", onclick: function () {
             pick("image/*").then(function (files) {
               if (!files[0]) return; say("Uploading…");
@@ -387,7 +421,7 @@
               }).catch(function (err) { say(err.message, "err"); });
             });
           } }),
-          confirmBtn("Delete", function () { list.splice(i, 1); changed(); openDrawer("photos"); })]),
+          confirmBtn("Delete", function () { list.splice(list.indexOf(p), 1); changed(); openDrawer("photos"); })]),
         h("div", { class: "ed-prog" }, [prog])])]));
     });
   }
