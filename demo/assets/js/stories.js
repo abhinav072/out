@@ -80,8 +80,8 @@
       for (var k = 0; k < cards.length - 1; k++) {
         var me = cards[k].getBoundingClientRect(), nx = cards[k + 1].getBoundingClientRect();
         var p = Math.max(0, Math.min(1, 1 - (nx.top - me.top) / me.height));
-        cards[k].style.transform = "scale(" + (1 - 0.06 * p).toFixed(4) + ")";
-        cards[k].querySelector(".shade").style.opacity = (0.35 * p).toFixed(3);
+        cards[k].style.setProperty("--s", (1 - 0.05 * p).toFixed(4));
+        cards[k].querySelector(".shade").style.opacity = (0.3 * p).toFixed(3);
       }
     }
     window.addEventListener("scroll", function () { requestAnimationFrame(depth); }, { passive: true });
