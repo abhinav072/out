@@ -51,6 +51,15 @@
   layout();
 })();
 
+/* Story pages: narration lines fade in as they come into view (sideways on computers, down the page on phones) */
+(function () {
+  var says = document.querySelectorAll(".st-say");
+  if (!says.length) return;
+  if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(says, function (s) { s.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.4 });
+  Array.prototype.forEach.call(says, function (s) { io.observe(s); });
+})();
+
 /* Homepage Stories on phones: each card shrinks a touch and fades back as the next one slides over it */
 (function () {
   "use strict";

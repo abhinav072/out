@@ -130,6 +130,52 @@
 /* phones: keep the moving row on its own layer so it glides smoothly */
 @media (max-width: 820px) { .hx.hx-always .hx-track { will-change: transform; backface-visibility: hidden; } }
 
+/* ---------- Story pages: opening, narration, behind the scenes, raw → edited, quote ---------- */
+.st-hero { flex: none; position: relative; height: 78vh; aspect-ratio: var(--r); max-width: 78vw; overflow: hidden; background: var(--ph); color: #fff; }
+.st-hero .hx-ph { position: absolute; inset: 0; height: 100%; }
+.st-hero .hx-ph img { width: 100%; height: 100%; object-fit: cover; }
+.st-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 11, 10, 0) 45%, rgba(12, 11, 10, .55) 100%); pointer-events: none; }
+.st-hero-tx { position: absolute; z-index: 1; left: clamp(22px, 2.6vw, 40px); bottom: clamp(22px, 3vw, 40px); right: 22px; }
+.st-hero-tx .caps { color: rgba(255, 255, 255, .82); letter-spacing: .28em; }
+.st-hero-tx h1 { margin: 12px 0 0; font-weight: 300; font-size: clamp(44px, 5.6vw, 96px); line-height: .98; letter-spacing: -.01em; }
+.st-intro p { margin: 14px 0 0; font-size: 15.5px; color: #555; }
+
+.st-say { flex: none; width: min(30vw, 440px); }
+.st-say p { margin: 0; font-weight: 300; font-size: clamp(26px, 2.5vw, 40px); line-height: 1.25; letter-spacing: -.003em; opacity: 0; transform: translateY(16px); transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1); }
+.st-say.in p { opacity: 1; transform: none; }
+
+.sp figcaption b { font-weight: 500; color: var(--text); letter-spacing: .02em; }
+.slot { position: relative; height: var(--h, 58vh); aspect-ratio: var(--r); display: grid; place-items: center; text-align: center; background: #f1efeb; border: 1px dashed #d3cec6; }
+.slot span { display: grid; gap: 8px; justify-items: center; padding: 18px; }
+.slot em { font-style: normal; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #6f6a63; }
+.slot i { font-style: normal; font-size: 12px; color: #a29e97; }
+.slot svg { width: 44px; height: 44px; fill: #fff; background: #1b1b1b; border-radius: 50%; padding: 12px; margin-bottom: 4px; }
+.cmp .compare { height: 62vh; width: auto; aspect-ratio: 1; max-width: none; margin: 0; }
+.cmp .compare.slot { border: 1px dashed #d3cec6; }
+.cmp .compare.slot .bar2 { background: #cfcac2; }
+
+.st-quote { flex: none; width: min(34vw, 480px); }
+.st-quote blockquote { margin: 0 0 18px; font-weight: 300; font-size: clamp(26px, 2.5vw, 40px); line-height: 1.25; }
+.st-quote blockquote::before { content: "“"; display: block; font-size: 64px; line-height: .6; color: #cfcac2; margin-bottom: 14px; }
+.st-quote .sample { margin: 0 0 0 6px; }
+
+@media (max-width: 820px) {
+  .st-hero { grid-column: span 2; height: auto; width: auto; max-width: none; aspect-ratio: 4 / 5; margin: 0 calc(var(--g) * -1) !important; }
+  .st-hero-tx h1 { font-size: 46px; }
+  .st-intro { padding-top: 6px; }
+  .st-say { width: auto; padding: 18px 0; }
+  .st-say p { font-size: 27px; }
+  .slot { height: auto; width: 100%; }
+  .bts .slot { aspect-ratio: var(--r); }
+  .cmp .compare { height: auto; width: 100%; }
+  .st-quote { width: auto; padding: 14px 0; }
+  .st-quote blockquote { font-size: 26px; }
+}
+/* computers: the back link sits in the pinned header so the opening photo fits the first screen */
+.hx-head-d { display: none; }
+@media (min-width: 821px) { .story-page { display: none; } .hx-head-d { display: flex; } .st-hero { height: 74vh; } }
+@media (prefers-reduced-motion: reduce) { .st-say p { opacity: 1; transform: none; } }
+
 /* ---------- Homepage Stories ---------- */
 .hs { padding-top: clamp(96px, 12vw, 170px); }
 .hs-mob { display: none; }
