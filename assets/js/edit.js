@@ -274,7 +274,7 @@
       data["photos.json"].forEach(function (p) { if (!p[flag]) delete p[flag]; });
       on.forEach(function (x, n) { x[0][flag] = n + 1; });
     });
-    data["photos.json"].forEach(function (p) { if (!p.selected) delete p.selected; });
+    data["photos.json"].forEach(function (p) { if (!p.selected) delete p.selected; if (!p.cover) delete p.cover; });
   }
 
   /* ---------------- uploads (Cloudinary, unsigned preset) ---------------- */
@@ -353,7 +353,7 @@
 
   function renderPhotos(body) {
     var list = data["photos.json"];
-    var FLAGS = { Home: "home", Featured: "featured", Selected: "selected" };
+    var FLAGS = { Home: "home", Featured: "featured", Selected: "selected", Cover: "cover" };
     function shows(p) { return photoFilter === "All" ? true : FLAGS[photoFilter] ? !!p[FLAGS[photoFilter]] : p.cat === photoFilter; }
     // Homepage and Featured follow their position numbers; every other view follows the list order
     var NUM = { Home: "home", Featured: "featured" }[photoFilter];
@@ -377,7 +377,7 @@
       list.splice(list.indexOf(p), 1); list.splice(list.indexOf(arr[0]), 0, p);
     }
     var top = h("div", { class: "ed-row", style: "margin-bottom:12px;justify-content:space-between" }, [
-      sel([["All", "All photos"], ["Home", "Homepage filmstrip"], ["Featured", "Featured (homepage)"], ["Selected", "Portfolio — Selected"]]
+      sel([["All", "All photos"], ["Home", "Homepage filmstrip"], ["Featured", "Featured (homepage)"], ["Selected", "Portfolio — Selected"], ["Cover", "Genre covers (Browse by genre)"]]
         .concat(GENRES.map(function (g) { return [g, "Genre: " + (g === "Event" ? "Events" : g)]; })), photoFilter, function (v) { photoFilter = v; openDrawer("photos"); }),
       h("button", { class: "ed-btn pri", type: "button", text: "Add photos", onclick: function () {
         pick("image/*", true).then(function (files) {
@@ -398,7 +398,7 @@
             .catch(function (err) { say(err.message, "err"); });
         });
       } })]);
-    body.appendChild(h("p", { class: "ed-note", text: "To change the order of a place on the site, pick it in the menu below (e.g. Homepage filmstrip), then use ↑ ↓ or Top. The number is the photo’s position there. Homepage = the filmstrip; Featured = the large photos on the homepage (first one is the big one); Selected = the Portfolio’s first view (mixed by genre, Fashion first). Save to publish; the site updates in about a minute." }));
+    body.appendChild(h("p", { class: "ed-note", text: "To change the order of a place on the site, pick it in the menu below (e.g. Homepage filmstrip), then use ↑ ↓ or Top. The number is the photo’s position there. Homepage = the filmstrip; Featured = the large photos on the homepage (first one is the big one); Selected = the Portfolio’s first view (mixed by genre, Fashion first). Genre cover = the photo on that genre’s card in Browse by genre (one per genre). Save to publish; the site updates in about a minute." }));
     body.appendChild(top);
     ordered().forEach(function (p, n) {
       var pos = n + 1;
@@ -406,7 +406,13 @@
       body.appendChild(h("div", { class: "ed-item" }, [h("div", { class: "ed-pos" }, [h("span", { class: "ed-n", text: String(pos) }), th]), h("div", { class: "ed-fields" }, [
         h("div", { class: "ed-two" }, [inp(p.title, function (v) { p.title = v; }, { placeholder: p.src ? "Title" : "Placeholder — add a photo" }),
           sel(GENRES.map(function (g) { return [g, g === "Event" ? "Events" : g]; }), p.cat, function (v) { p.cat = v; })]),
-        h("div", { class: "ed-chk" }, [chk("Homepage", p.home, function (v) { p.home = v ? 99 : 0; }), chk("Selected", p.selected, function (v) { p.selected = v; }), chk("Featured", p.featured, function (v) { p.featured = v ? 99 : 0; })]),
+        h("div", { class: "ed-chk" }, [chk("Homepage", p.home, function (v) { p.home = v ? 99 : 0; }), chk("Selected", p.selected, function (v) { p.selected = v; }), chk("Featured", p.featured, function (v) { p.featured = v ? 99 : 0; }),
+          chk("Genre cover", p.cover, function (v) {
+            // only one cover per genre: choosing this one clears the others in the same genre
+            if (v) list.forEach(function (o) { if (o !== p && o.cat === p.cat) delete o.cover; });
+            if (v) p.cover = true; else delete p.cover;
+            openDrawer("photos");
+          })]),
         h("div", { class: "ed-row" }, [
           h("button", { class: "ed-mini", type: "button", text: "Top", "aria-label": "Move to the top", onclick: function () { toTop(p); changed(); openDrawer("photos"); } }),
           h("button", { class: "ed-mini", type: "button", text: "↑", "aria-label": "Move up", onclick: function () { step(p, -1); changed(); openDrawer("photos"); } }),

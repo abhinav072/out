@@ -6,7 +6,8 @@
     "cat": "Fashion",
     "ratio": 0.73,
     "selected": true,
-    "home": 2
+    "home": 2,
+    "cover": true
   },
   {
     "id": "ALP04464-7_vxarpm",
@@ -88,7 +89,8 @@
     "title": "Sandstone & spires",
     "cat": "Architecture",
     "ratio": 1.5,
-    "selected": true
+    "selected": true,
+    "cover": true
   },
   {
     "id": "DSC08063_whgej1",
@@ -342,7 +344,8 @@
     "title": "Hands up",
     "cat": "Event",
     "ratio": 0.67,
-    "home": 6
+    "home": 6,
+    "cover": true
   },
   {
     "id": "ABS09032_cc55ue",
@@ -399,7 +402,8 @@
     "title": "Snow ridge",
     "cat": "Landscape",
     "ratio": 1.5,
-    "home": 1
+    "home": 1,
+    "cover": true
   },
   {
     "id": "ABS03194_kos0kv",
@@ -407,7 +411,8 @@
     "title": "The topi",
     "cat": "Street",
     "ratio": 0.8,
-    "home": 4
+    "home": 4,
+    "cover": true
   },
   {
     "id": "ABS09543_ksnryp",

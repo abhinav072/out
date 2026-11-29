@@ -135,6 +135,9 @@ def genre_cards():
     """Five tall cover cards, one per genre, each showing that genre's best photo."""
     def cover(cat):
         pool = [p for p in PHOTOS if p["cat"] == cat and p.get("src")]
+        chosen = [p for p in pool if p.get("cover")]
+        if chosen:
+            return chosen[0]
         for f in ("home", "featured", "selected"):
             hit = sorted([p for p in pool if p.get(f)], key=lambda p: p[f])
             if hit:
