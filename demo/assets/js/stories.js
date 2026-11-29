@@ -3,18 +3,6 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Portfolio page: add a "Stories" tab after "Selected" */
-  var filters = document.getElementById("filters");
-  if (filters && !document.querySelector(".stories-page")) {
-    var add = function () {
-      var first = filters.querySelector("button");
-      if (!first || filters.querySelector(".ftab")) return;
-      var a = document.createElement("a"); a.className = "ftab"; a.href = "stories.html"; a.textContent = "Stories";
-      first.insertAdjacentElement("afterend", a);
-    };
-    add(); setTimeout(add, 300);
-  }
-
   /* Stories pages: vertical scrolling moves the row of photos sideways (larger screens) */
   var hxs = Array.prototype.slice.call(document.querySelectorAll(".hx"));
   if (!hxs.length) return;
