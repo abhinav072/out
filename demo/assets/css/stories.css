@@ -172,8 +172,8 @@
   .st-quote blockquote { font-size: 26px; }
 }
 /* computers: the back link sits in the pinned header so the opening photo fits the first screen */
-.hx-head-d { display: none; }
-@media (min-width: 821px) { .story-page { display: none; } .hx-head-d { display: flex; } .st-hero { height: 74vh; } }
+.hx .hx-head.hx-head-d { display: none; }
+@media (min-width: 821px) { .story-page { display: none; } .hx .hx-head.hx-head-d { display: flex; } .st-hero { height: 74vh; } }
 @media (prefers-reduced-motion: reduce) { .st-say p { opacity: 1; transform: none; } }
 
 /* ---------- Homepage Stories ---------- */
