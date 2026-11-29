@@ -719,3 +719,30 @@ html.rt-arrive.rt-go body::before, html.rt-arrive.rt-go body::after { opacity: 0
   .gv3 a { scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .iv3-bg { transform: none; transition: none; } }
+
+
+/* ===== WhatsApp ===== */
+.wa-ic { width: 18px; height: 18px; flex: none; }
+.wa-ic .b { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.wa-ic .h { fill: currentColor; transform: scale(.62); transform-origin: 12px 12px; }
+.wa-fab { position: fixed; right: 20px; bottom: 20px; z-index: 300; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px;
+  background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text); border: 1px solid #e3e0da; border-radius: 999px;
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase; box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .35);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), opacity .6s var(--ease), border-color .4s; animation: wa-in .9s 1.2s var(--ease) both; }
+.wa-fab .wa-ic { width: 22px; height: 22px; color: #1fa855; }
+.wa-fab:hover { transform: translateY(-2px); border-color: #c9c4bb; box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .4); }
+@keyframes wa-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+/* stay out of the way: during the opening animation, in the phone menu, the photo/video viewers and edit mode */
+.has-intro:not(.ready) .wa-fab, body:has(.mnav:not([hidden])) .wa-fab, body:has(.lb:not([hidden])) .wa-fab, body:has(.vlb:not([hidden])) .wa-fab, body:has(.ed-bar) .wa-fab { animation: none; opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 640px) {
+  .wa-fab { right: 14px; bottom: 14px; width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .wa-fab span { display: none; }
+  .wa-fab .wa-ic { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab { animation: none; } }
+.wa-btn { display: inline-flex; align-items: center; gap: 10px; }
+.btn-line { background: transparent; color: var(--text); border: 1px solid var(--text); }
+.btn-line:hover { background: var(--text); color: #fff; }
+.wa-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin: 4px 0 34px; }
+.wa-cta .wa-ic { color: currentColor; }
+.hcta .row { flex-wrap: wrap; justify-content: center; }

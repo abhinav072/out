@@ -11,7 +11,8 @@
     "address": "Prayagraj, Uttar Pradesh, India",
     "instagram": "https://www.instagram.com/cinemabyab/",
     "pinterest": "https://in.pinterest.com/singhabhinav2407/",
-    "facebook": "https://www.facebook.com/abhinav.singh.478618/"
+    "facebook": "https://www.facebook.com/abhinav.singh.478618/",
+    "whatsapp_message": "Hi Abhinav, I saw your website and would like to talk about a shoot."
   },
   "seo": {
     "home_title": "Abhinav Singh — Photographer & Filmmaker",
@@ -118,7 +119,9 @@
       "Film / video",
       "Short-form edit",
       "Something else"
-    ]
+    ],
+    "whatsapp_label": "Message on WhatsApp",
+    "whatsapp_note": "The quickest way to reach me."
   },
   "notfound": {
     "title": "This page doesn’t exist.",

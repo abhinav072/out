@@ -484,7 +484,8 @@
       }), msg]));
     });
     // other text that isn't directly clickable on the page
-    [["site.name", "Your name (top bar, titles)"], ["site.location", "Location (phone menu, homepage photo label)"],
+    [["contact.whatsapp_message", "WhatsApp — first message filled in for visitors (number = your phone number)"],
+     ["site.name", "Your name (top bar, titles)"], ["site.location", "Location (phone menu, homepage photo label)"],
      ["portfolio.selected_label", "Portfolio — name of the first filter"], ["videography.films_label", "Videography — films heading"],
      ["videography.shorts_label", "Videography — short-form heading"]].forEach(function (f) {
       body.appendChild(h("div", { class: "ed-f", style: "margin:12px 0 0" }, [h("label", { text: f[1] }), inp(getKey(c, f[0]), function (v) { if (v.trim()) setKey(c, f[0], v.trim()); })]));

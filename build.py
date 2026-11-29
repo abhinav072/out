@@ -59,6 +59,11 @@ def lab(cat):
 
 EMAIL, PHONE = get("contact.email"), get("contact.phone")
 TEL = "".join(ch for ch in PHONE if ch.isdigit() or ch == "+")
+# WhatsApp: same number as the phone, opened with a ready-written first message
+from urllib.parse import quote as _q
+WA = "https://wa.me/" + "".join(ch for ch in PHONE if ch.isdigit()) + "?text=" + _q(get("contact.whatsapp_message") or "")
+WA_ICON = ('<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z"/>'
+           '<path class="h" d="M8.9 7.2c-.25 0-.6.05-.9.4-.3.35-1.1 1.1-1.1 2.65s1.15 3.05 1.3 3.25c.15.2 2.2 3.4 5.4 4.65 2.65 1.05 3.2.85 3.8.8.6-.05 1.9-.8 2.15-1.55.25-.75.25-1.4.2-1.55-.1-.15-.3-.2-.6-.35l-2.15-1.05c-.3-.1-.5-.15-.7.15-.2.3-.8 1-.95 1.2-.2.2-.35.25-.65.1-.3-.15-1.3-.5-2.45-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5.1-.2.05-.4 0-.55l-.95-2.35c-.25-.6-.5-.5-.7-.5h-.6z"/></svg>')
 ARROW_L = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg>'
 ARROW_R = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>'
 PLAY = '<svg viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>'
@@ -100,7 +105,7 @@ def bar(active, base=""):
     menu = (f'<div class="mnav" id="mnav" hidden><svg class="mlines" aria-hidden="true"></svg>'
             f'<div class="mbadge" aria-hidden="true">{MBADGE}</div><nav class="mlinks" aria-label="Menu">{mlinks}</nav>'
             f'<div class="mfoot"><a class="caps" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a>'
-            f'<span><a href="{t("contact.instagram")}" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="tel:{esc(TEL)}">{esc(PHONE)}</a></span>'
+            f'<span><a href="{t("contact.instagram")}" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="{esc(WA)}" target="_blank" rel="noopener">WhatsApp</a> &nbsp;·&nbsp; <a href="tel:{esc(TEL)}">{esc(PHONE)}</a></span>'
             f'<span>{t("site.location")}</span></div></div>')
     return (f'<header class="bar"><a class="name" href="{base or "./"}">{t("site.name")}</a>'
             f'<nav class="nav" aria-label="Main">{nav}</nav><button class="menu caps" type="button">Menu</button></header>' + menu)
@@ -119,7 +124,8 @@ def foot(active="", base=""):
             f'<div class="ft-head"><span class="caps muted">Explore</span><a class="caps muted ft-top" href="#top">Back to top ↑</a></div>'
             f'<nav class="ft-pages" aria-label="Footer">{links}</nav>'
             f'<div class="ft-base">{ed("site.footer")}<nav class="ft-soc">{soc}</nav>'
-            f'<a class="ft-mail" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></div></footer>')
+            f'<a class="ft-mail" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></div></footer>'
+            f'<a class="wa-fab" href="{esc(WA)}" target="_blank" rel="noopener" aria-label="Message on WhatsApp">{WA_ICON}<span>WhatsApp</span></a>')
 
 
 def scripts(names, base=""):
@@ -249,7 +255,7 @@ def page_home():
 <section class="hcta">
   {ed("home.cta_label", cls="caps muted")}
   {ed("home.cta_title", "h2")}
-  <div class="row"><a class="btn caps" href="contact.html" data-edit="home.cta_button">{t("home.cta_button")}</a><a class="link" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></div>
+  <div class="row"><a class="btn caps" href="contact.html" data-edit="home.cta_button">{t("home.cta_button")}</a><a class="btn caps btn-line wa-btn" href="{esc(WA)}" target="_blank" rel="noopener">{WA_ICON}WhatsApp</a><a class="link" href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a></div>
 </section>
 {foot("Home")}
 ''' + scripts(["gindex", "home", "featured", "intro"])
@@ -357,9 +363,11 @@ def page_contact():
     <div>
       {ed("contact_page.title", "h1")}
       {ed("contact_page.lead", "p", "lead")}
+      <div class="wa-cta"><a class="btn caps wa-btn" href="{esc(WA)}" target="_blank" rel="noopener">{WA_ICON}<span data-edit="contact_page.whatsapp_label">{t("contact_page.whatsapp_label")}</span></a>{ed("contact_page.whatsapp_note", "span", "muted")}</div>
       <ul class="dl">
         <li><span class="caps">Email</span><a href="mailto:{esc(EMAIL)}" data-edit="contact.email" data-kind="email">{esc(EMAIL)}</a></li>
         <li><span class="caps">Phone</span><a href="tel:{esc(TEL)}" data-edit="contact.phone" data-kind="phone">{esc(PHONE)}</a></li>
+        <li><span class="caps">WhatsApp</span><a href="{esc(WA)}" target="_blank" rel="noopener">{esc(PHONE)}</a></li>
         <li><span class="caps">Social</span><span><a class="link" href="{t("contact.instagram")}" target="_blank" rel="noopener">Instagram</a> &nbsp; <a class="link" href="{t("contact.pinterest")}" target="_blank" rel="noopener">Pinterest</a> &nbsp; <a class="link" href="{t("contact.facebook")}" target="_blank" rel="noopener">Facebook</a></span></li>
       </ul>
     </div>
