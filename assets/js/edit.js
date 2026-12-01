@@ -434,7 +434,7 @@
 
   function videoList(key, body, isFilm) {
     var list = data[key];
-    body.appendChild(h("p", { class: "ed-note", text: isFilm ? "Wide films shown large on the Videography page (the first two also appear on the homepage)." : "Vertical 9:16 edits — reels, shorts. They preview silently on the page and play with sound when tapped." }));
+    body.appendChild(h("p", { class: "ed-note", text: isFilm ? "Wide films shown large on the Videography page (the first two also appear on the homepage)." : "Reels and shorts. They preview silently on the page and play with sound when tapped. Vertical 9:16 videos fill the card; landscape videos are shown whole, with black bars at the top and bottom." }));
     body.appendChild(h("div", { class: "ed-row", style: "margin-bottom:12px" }, [h("button", { class: "ed-btn pri", type: "button", text: isFilm ? "Add a film" : "Add short-form videos", onclick: function () {
       pick("video/*", !isFilm).then(function (files) {
         files.reduce(function (p, file) {
