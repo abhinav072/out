@@ -15,6 +15,14 @@
   if (!frames.length) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // landscape videos are shown whole, with black bars above and below, instead of being cropped to fill the tall card
+  function wide(f, w, h) { if (w && h && w > h * 1.05) f.classList.add("wide"); }
+  frames.forEach(function (f) {
+    var img = f.querySelector("img"); if (!img) return;
+    if (img.complete) wide(f, img.naturalWidth, img.naturalHeight);
+    else img.addEventListener("load", function () { wide(f, img.naturalWidth, img.naturalHeight); });
+  });
+
   // silent looping preview while a card is on screen (small, low-resolution file)
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -27,6 +35,7 @@
             v.src = f.dataset.preview;
             f.insertBefore(v, f.firstChild);
             v.addEventListener("playing", function () { f.classList.add("live"); });
+            v.addEventListener("loadedmetadata", function () { wide(f, v.videoWidth, v.videoHeight); });
           }
           v.play().catch(function () {});
         } else if (v) { v.pause(); }
