@@ -57,7 +57,8 @@
     feed.innerHTML = list.map(function (f) {
       var img = f.querySelector("img");
       return '<div class="vsl"><div class="vbox"><img src="' + img.src + '" alt=""><span class="vstate">' + PLAYI + '</span>' +
-        '<button class="vsnd" type="button">Tap for sound</button><div class="vcap">' + cap(f) + '</div><div class="vbar"><i></i></div></div></div>';
+        '<button class="vsnd" type="button">Tap for sound</button><div class="vcap">' + cap(f) + '</div>' +
+        '<div class="vtl"><div class="vtrack" role="slider" aria-label="Seek" tabindex="0"><i></i><b></b></div><span class="vtime">0:00 / 0:00</span></div></div></div>';
     }).join("");
   }
   function vb(n) { var s = feed.children[n]; return s && s.querySelector(".vbox"); }
@@ -76,7 +77,30 @@
     if (n > 0) hint.classList.add("gone");
   }
   player.addEventListener("playing", function () { var b = vb(at); if (b) { b.classList.add("on"); b.classList.remove("paused"); } });
-  player.addEventListener("timeupdate", function () { var b = vb(at); if (b && player.duration) b.querySelector(".vbar i").style.transform = "scaleX(" + (player.currentTime / player.duration).toFixed(4) + ")"; });
+  // timeline: shows where the video is, and lets the visitor tap or drag to any moment
+  function mmss(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+  function paint(b, t) {
+    var d = player.duration || 0, f = d ? Math.max(0, Math.min(1, t / d)) : 0;
+    b.querySelector(".vtrack i").style.transform = "scaleX(" + f.toFixed(4) + ")";
+    b.querySelector(".vtrack b").style.left = (f * 100).toFixed(2) + "%";
+    b.querySelector(".vtime").textContent = mmss(t) + " / " + mmss(d);
+  }
+  var dragging = false;
+  ["timeupdate", "loadedmetadata", "seeked"].forEach(function (ev) { player.addEventListener(ev, function () { var b = vb(at); if (b && !dragging) paint(b, player.currentTime); }); });
+  function seekTo(track, x) {
+    var r = track.getBoundingClientRect(), f = Math.max(0, Math.min(1, (x - r.left) / r.width)), t = f * (player.duration || 0);
+    if (player.duration) { player.currentTime = t; paint(track.closest(".vbox"), t); }
+  }
+  feed.addEventListener("pointerdown", function (e) {
+    var tr = e.target.closest(".vtrack"); if (!tr || tr.closest(".vbox") !== vb(at)) return;
+    e.preventDefault(); dragging = true; tr.classList.add("drag");
+    try { tr.setPointerCapture(e.pointerId); } catch (er) {}
+    seekTo(tr, e.clientX);
+    function mv(ev) { seekTo(tr, ev.clientX); }
+    function up() { dragging = false; tr.classList.remove("drag"); tr.removeEventListener("pointermove", mv); tr.removeEventListener("pointerup", up); tr.removeEventListener("pointercancel", up); }
+    tr.addEventListener("pointermove", mv); tr.addEventListener("pointerup", up); tr.addEventListener("pointercancel", up);
+  });
+  function nudge(s) { if (player.duration) player.currentTime = Math.max(0, Math.min(player.duration - 0.1, player.currentTime + s)); }
   function current() { return Math.round(feed.scrollTop / (feed.clientHeight || 1)); }
   function go(n, smooth) {
     n = Math.max(0, Math.min(list.length - 1, n));
@@ -90,6 +114,7 @@
   ["touchstart", "wheel"].forEach(function (ev) { feed.addEventListener(ev, function () { aim = -1; }, { passive: true }); });
   feed.addEventListener("click", function (e) {
     var b = e.target.closest(".vbox"); if (!b || b !== vb(at)) return;
+    if (e.target.closest(".vtl")) return;
     if (e.target.closest(".vsnd")) { player.muted = false; b.classList.remove("muted"); return; }
     if (player.paused) { player.play().catch(function () {}); b.classList.remove("paused"); } else { player.pause(); b.classList.add("paused"); }
   });
@@ -118,8 +143,10 @@
   document.addEventListener("keydown", function (e) {
     if (box.hidden) return;
     if (e.key === "Escape") close();
-    else if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); bn.click(); }
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); bp.click(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); bn.click(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); bp.click(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); nudge(5); }    // jump 5 seconds
+    else if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-5); }
     else if (e.key === " ") { e.preventDefault(); var b = vb(at); if (b) b.click(); }
   });
 })();
