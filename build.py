@@ -317,7 +317,7 @@ def page_videography():
   </section>{short_sec}
 </main>
 {foot("Videography")}
-<div class="vlb" id="vlb" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="caps vlb-x" type="button">Close</button><video controls playsinline></video></div>
+<div class="vlb" id="vlb" hidden role="dialog" aria-modal="true" aria-label="Short-form videos"><div class="vfeed" id="vfeed"></div><span class="vlb-n caps" id="vlbn"></span><button class="caps vlb-x" type="button">Close</button><div class="vlb-nav"><button type="button" id="vprev" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button type="button" id="vnext" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><span class="vlb-hint caps" id="vhint">Swipe up for the next one</span></div>
 ''' + scripts(["videography"])
 
 
