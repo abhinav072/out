@@ -11,6 +11,15 @@
     });
   });
 
+  // only one video with sound plays at a time: starting a film or short pauses any other film or short
+  // (the silent looping previews on the short-form cards are left alone)
+  function solo(v) {
+    if (!v || v.muted || v.paused) return;
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (o) { if (o !== v && !o.muted && !o.paused) o.pause(); });
+  }
+  document.addEventListener("play", function (e) { solo(e.target); }, true);
+  document.addEventListener("volumechange", function (e) { solo(e.target); }, true);
+
   var frames = document.querySelectorAll(".short .vframe[data-src]");
   if (!frames.length) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -119,6 +128,7 @@
     if (player.paused) { player.play().catch(function () {}); b.classList.remove("paused"); } else { player.pause(); b.classList.add("paused"); }
   });
   function open(n) {
+    Array.prototype.forEach.call(document.querySelectorAll(".player video"), function (v) { v.pause(); });
     build(); box.hidden = false; document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
     hint.classList.toggle("gone", list.length < 2);
     at = -1; go(n, false);
