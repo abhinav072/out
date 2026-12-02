@@ -58,6 +58,18 @@ def lab(cat):
 
 
 EMAIL, PHONE = get("contact.email"), get("contact.phone")
+
+# pictures chosen in edit mode (Page photos tab): your portrait and the before / after pair
+PIC = C.get("pictures") or {}
+BEFORE = PIC.get("before") or "v1742964206/Before_wd7ubm.jpg"
+AFTER = PIC.get("after") or "v1742964213/After_jahjvd.jpg"
+
+
+def portrait_url(size, fmt="f_auto"):
+    """Your portrait, 4:5. A newly uploaded photo is cropped around the face automatically."""
+    src = PIC.get("portrait") or "v1770736883/IMG20260109101207.jpg_qc0ach.webp"
+    crop = PIC.get("portrait_crop", "") if PIC.get("portrait") else "c_crop,w_2304,h_2880,x_0,y_380"
+    return img(src, (crop + "/" if crop else "") + size + ",c_fill,g_auto," + fmt + ",q_auto")
 TEL = "".join(ch for ch in PHONE if ch.isdigit() or ch == "+")
 # WhatsApp: same number as the phone, opened with a ready-written first message
 from urllib.parse import quote as _q
@@ -188,9 +200,9 @@ def page_home():
         f'<a href="videography.html#films"><div class="fr"><img src="{VID}{f["poster"]}/w_1400,f_auto,q_auto/{f["src"]}.jpg" alt="" loading="lazy">'
         f'<span class="play">Play</span></div><p><span>{esc(f["title"])}</span><span>{esc(f.get("caption") or f.get("kind", ""))}</span></p></a>'
         for f in FILMS[:2])
-    before, after = "v1742964206/Before_wd7ubm.jpg", "v1742964213/After_jahjvd.jpg"
+    before, after = BEFORE, AFTER
     cine = img("v1770736883/ABS02050_w8pfaw.webp", "f_auto,q_auto,w_2400")
-    portrait = img("v1770736883/IMG20260109101207.jpg_qc0ach.webp", "c_crop,w_2304,h_2880,x_0,y_380/w_1100,h_1375,c_fill,f_auto,q_auto")
+    portrait = portrait_url("w_1100,h_1375")
     # small photos set into the introduction sentence: you, a fashion frame, an event frame
     _f = next((p for p in PHOTOS if p["cat"] == "Fashion" and p.get("src")), None)
     _e = next((p for p in by("featured") if p["cat"] == "Event"), None) or next((p for p in PHOTOS if p["cat"] == "Event" and p.get("src")), None)
@@ -247,7 +259,7 @@ def page_home():
   <div class="shead">{ed("home.edit_label", cls="caps")}{ed("home.edit_sub", cls="caps muted")}</div>
   <div class="hedit">
     <div>{ed("home.edit_title", "h2")}{ed("home.edit_body", "p")}</div>
-    <div class="compare"><img src="{img(before, "f_auto,q_auto,w_1400")}" alt="Before editing" loading="lazy"><img class="after" src="{img(after, "f_auto,q_auto,w_1400")}" alt="After editing" loading="lazy"><span class="tag l">Before</span><span class="tag r">After</span><div class="bar2"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+    <div class="compare" data-pic="compare"><img src="{img(before, "f_auto,q_auto,w_1400")}" alt="Before editing" loading="lazy"><img class="after" src="{img(after, "f_auto,q_auto,w_1400")}" alt="After editing" loading="lazy"><span class="tag l">Before</span><span class="tag r">After</span><div class="bar2"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
   </div>
 </section>
 
@@ -323,15 +335,15 @@ def page_videography():
 
 # ---------------------------------------------------------------- ABOUT
 def page_about():
-    portrait = img("v1770736883/IMG20260109101207.jpg_qc0ach.webp", "c_crop,w_2304,h_2880,x_0,y_380/w_1000,h_1250,c_fill,f_auto,q_auto")
+    portrait = portrait_url("w_1000,h_1250")
     services = "".join(
         f'<li><span class="n">{i + 1:02d}</span><b data-edit="about.services.{i}.name">{esc(s["name"])}</b><span class="d muted" data-edit="about.services.{i}.text">{esc(s["text"])}</span></li>'
         for i, s in enumerate(C["about"]["services"]))
-    before, after = "v1742964206/Before_wd7ubm.jpg", "v1742964213/After_jahjvd.jpg"
+    before, after = BEFORE, AFTER
     return head("about") + bar("About") + f'''
 <main class="page">
   <div class="about">
-    <div class="portrait"><img src="{portrait}" alt="Portrait of {t("site.name")}"></div>
+    <div class="portrait" data-pic="portrait"><img src="{portrait}" alt="Portrait of {t("site.name")}"></div>
     <div>
       <div class="bio">
         {ed("about.lead", "p")}
@@ -344,7 +356,7 @@ def page_about():
       </section>
       <section class="block">{ed("about.edit_label", cls="caps")}
         {ed("about.edit_text", "p", "muted blocktext")}
-        <div class="compare"><img src="{img(before, "f_auto,q_auto,w_1200")}" alt="Before editing" loading="lazy"><img class="after" src="{img(after, "f_auto,q_auto,w_1200")}" alt="After editing" loading="lazy"><span class="tag l">Before</span><span class="tag r">After</span><div class="bar2"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+        <div class="compare" data-pic="compare"><img src="{img(before, "f_auto,q_auto,w_1200")}" alt="Before editing" loading="lazy"><img class="after" src="{img(after, "f_auto,q_auto,w_1200")}" alt="After editing" loading="lazy"><span class="tag l">Before</span><span class="tag r">After</span><div class="bar2"></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
       </section>
     </div>
   </div>
@@ -414,7 +426,7 @@ def structured_data():
          "inLanguage": "en", "publisher": {"@id": SITE_URL + "/#person"}},
         {"@type": "Person", "@id": SITE_URL + "/#person", "name": get("site.name"), "url": SITE_URL + "/",
          "jobTitle": "Photographer, filmmaker and video editor",
-         "image": img("v1770736883/IMG20260109101207.jpg_qc0ach.webp", "c_crop,w_2304,h_2880,x_0,y_380/w_800,h_1000,c_fill,f_jpg,q_auto"),
+         "image": portrait_url("w_800,h_1000", "f_jpg"),
          "email": "mailto:" + EMAIL, "sameAs": socials,
          "knowsAbout": ["Fashion photography", "Event photography", "Street photography", "Architecture photography",
                         "Landscape photography", "Videography", "Video editing"]}]}
