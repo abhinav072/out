@@ -1,130 +1,136 @@
 {
-  "site": {
-    "name": "Abhinav Singh",
-    "tagline": "Shades of India",
-    "location": "Prayagraj, India",
-    "footer": "© 2026 Abhinav Singh — Prayagraj, India"
-  },
-  "contact": {
-    "email": "hello.abhinav07@gmail.com",
-    "phone": "+91 99849 39011",
-    "address": "Prayagraj, Uttar Pradesh, India",
-    "instagram": "https://www.instagram.com/cinemabyab/",
-    "pinterest": "https://in.pinterest.com/singhabhinav2407/",
-    "facebook": "https://www.facebook.com/abhinav.singh.478618/",
-    "whatsapp_message": "Hi Abhinav, I saw your website and would like to talk about a shoot."
-  },
-  "seo": {
-    "home_title": "Abhinav Singh — Photographer & Filmmaker",
-    "home_description": "Fashion, event, street, architecture and landscape photography, films and video edits by Abhinav Singh.",
-    "portfolio_title": "Portfolio — Abhinav Singh",
-    "portfolio_description": "Fashion, landscape, street, architecture and event photography by Abhinav Singh.",
-    "videography_title": "Videography — Abhinav Singh",
-    "videography_description": "Films, trailers, teasers and short-form edits directed, shot and edited by Abhinav Singh.",
-    "about_title": "About — Abhinav Singh",
-    "about_description": "Abhinav Singh takes photos and makes videos: fashion, events, street, places, and video editing.",
-    "contact_title": "Contact — Abhinav Singh",
-    "contact_description": "Book a shoot or start a collaboration with photographer and filmmaker Abhinav Singh."
-  },
-  "intro": {
-    "coords": "Prayagraj · 25.44° N · 81.85° E"
-  },
-  "home": {
-    "strip_label": "Selected work",
-    "strip_end_title": "See the full portfolio",
-    "strip_end_sub": "Fashion · Landscape · Street · Architecture · Events",
-    "intro_label": "Introduction",
-    "intro_lead": "Photographer, filmmaker and video editor.",
-    "intro_body": "I shoot fashion, events, streets and places, and edit photos and videos myself. Happy to travel for work.",
-    "fact1_label": "Works",
-    "fact1": "Across India, happy to travel",
-    "fact2_label": "Shoots",
-    "fact2": "Fashion · Events · Street · Landscape · Architecture",
-    "fact3_label": "Also",
-    "fact3": "Films, reels and short-form edits",
-    "intro_link_about": "About me",
-    "intro_link_book": "Book a shoot",
-    "genres_label": "Browse by genre",
-    "genres_link": "All work",
-    "featured_label": "Featured",
-    "featured_sub": "A few favourites",
-    "films_label": "Videography",
-    "films_link": "All films →",
-    "edit_label": "The edit",
-    "edit_sub": "Before / after",
-    "edit_title": "From capture to finished photograph.",
-    "edit_body": "I edit and colour every photo myself. Drag the line to see the original next to the final.",
-    "cta_label": "Available for commissions & collaborations",
-    "cta_title": "Let’s work together.",
-    "cta_button": "Book a shoot"
-  },
-  "portfolio": {
-    "title": "Portfolio",
-    "selected_label": "Selected",
-    "more_label": "Browse by genre",
-    "more_sub": "Everything, sorted"
-  },
-  "videography": {
-    "title": "Videography",
-    "films_label": "Films",
-    "films_sub": "Trailers · teasers · event films",
-    "shorts_label": "Short form",
-    "shorts_sub": "Reels · edits · shorts",
-    "play": "Play film"
-  },
-  "about": {
-    "lead": "Hi, I’m Abhinav. I take photos and make videos.",
-    "body": "Most of my work right now is fashion: shoots with models and designers, in studios, hotels and sometimes out on the street. I also shoot college fests, concerts and events. When I travel, I end up photographing old buildings, the ghats, mountains, whatever catches my eye. I edit everything myself, photos and videos.",
-    "available": "If you’ve got a shoot in mind, or just an idea you want to talk through, message me.",
-    "available_link": "Get in touch",
-    "services_label": "Services",
-    "services": [
-      {
-        "name": "Fashion",
-        "text": "Editorials, lookbooks and portfolio shoots for models, designers and small labels."
-      },
-      {
-        "name": "Events",
-        "text": "College fests, concerts and launches. I’ll be in the crowd and next to the stage."
-      },
-      {
-        "name": "Street",
-        "text": "People and everyday life, wherever I am."
-      },
-      {
-        "name": "Architecture & places",
-        "text": "Buildings, heritage sites and landscapes."
-      },
-      {
-        "name": "Video",
-        "text": "Event films, teasers and reels. I can shoot and edit, or just edit your footage."
-      }
-    ],
-    "video_label": "Videography",
-    "video_text": "I shoot and edit event films, teasers and reels, and I also edit footage shot by others.",
-    "video_link": "Watch the films",
-    "edit_label": "The edit",
-    "edit_text": "I edit and colour every photo myself. Drag the line to see the original next to the final."
-  },
-  "contact_page": {
-    "title": "Let’s work together.",
-    "lead": "Tell me about your shoot, event or film — dates, location and what you need. I’ll get back to you personally.",
-    "form_note": "Opens your email app with the message ready to send.",
-    "form_button": "Send",
-    "work_types": [
-      "Fashion",
-      "Event / concert",
-      "Street & documentary",
-      "Architecture & places",
-      "Film / video",
-      "Short-form edit",
-      "Something else"
-    ],
-    "whatsapp_label": "Message on WhatsApp",
-    "whatsapp_note": "The quickest way to reach me."
-  },
-  "notfound": {
-    "title": "This page doesn’t exist.",
-    "text": "It may have moved. Try the homepage or the portfolio instead."
-  }
+ "site": {
+  "name": "Abhinav Singh",
+  "tagline": "Shades of India",
+  "location": "Prayagraj, India",
+  "footer": "© 2026 Abhinav Singh — Prayagraj, India"
+ },
+ "contact": {
+  "email": "hello.abhinav07@gmail.com",
+  "phone": "+91 99849 39011",
+  "address": "Prayagraj, Uttar Pradesh, India",
+  "instagram": "https://www.instagram.com/cinemabyab/",
+  "pinterest": "https://in.pinterest.com/singhabhinav2407/",
+  "facebook": "https://www.facebook.com/abhinav.singh.478618/",
+  "whatsapp_message": "Hi Abhinav, I saw your website and would like to talk about a shoot."
+ },
+ "seo": {
+  "home_title": "Abhinav Singh — Photographer & Filmmaker",
+  "home_description": "Fashion, event, street, architecture and landscape photography, films and video edits by Abhinav Singh.",
+  "portfolio_title": "Portfolio — Abhinav Singh",
+  "portfolio_description": "Fashion, landscape, street, architecture and event photography by Abhinav Singh.",
+  "videography_title": "Videography — Abhinav Singh",
+  "videography_description": "Films, trailers, teasers and short-form edits directed, shot and edited by Abhinav Singh.",
+  "about_title": "About — Abhinav Singh",
+  "about_description": "Abhinav Singh takes photos and makes videos: fashion, events, street, places, and video editing.",
+  "contact_title": "Contact — Abhinav Singh",
+  "contact_description": "Book a shoot or start a collaboration with photographer and filmmaker Abhinav Singh."
+ },
+ "intro": {
+  "coords": "Prayagraj · 25.44° N · 81.85° E"
+ },
+ "home": {
+  "strip_label": "Selected work",
+  "strip_end_title": "See the full portfolio",
+  "strip_end_sub": "Fashion · Landscape · Street · Architecture · Events",
+  "intro_label": "Introduction",
+  "intro_lead": "Photographer, filmmaker and video editor.",
+  "intro_body": "I shoot fashion, events, streets and places, and edit photos and videos myself. Happy to travel for work.",
+  "fact1_label": "Works",
+  "fact1": "Across India, happy to travel",
+  "fact2_label": "Shoots",
+  "fact2": "Fashion · Events · Street · Landscape · Architecture",
+  "fact3_label": "Also",
+  "fact3": "Films, reels and short-form edits",
+  "intro_link_about": "About me",
+  "intro_link_book": "Book a shoot",
+  "genres_label": "Browse by genre",
+  "genres_link": "All work",
+  "featured_label": "Featured",
+  "featured_sub": "A few favourites",
+  "films_label": "Videography",
+  "films_link": "All films →",
+  "edit_label": "The edit",
+  "edit_sub": "Before / after",
+  "edit_title": "From capture to finished photograph.",
+  "edit_body": "I edit and colour every photo myself. Drag the line to see the original next to the final.",
+  "cta_label": "Available for commissions & collaborations",
+  "cta_title": "Let’s work together.",
+  "cta_button": "Book a shoot"
+ },
+ "portfolio": {
+  "title": "Portfolio",
+  "selected_label": "Selected",
+  "more_label": "Browse by genre",
+  "more_sub": "Everything, sorted"
+ },
+ "videography": {
+  "title": "Videography",
+  "films_label": "Films",
+  "films_sub": "Trailers · teasers · event films",
+  "shorts_label": "Short form",
+  "shorts_sub": "Reels · edits · shorts",
+  "play": "Play film"
+ },
+ "about": {
+  "lead": "Hi, I’m Abhinav. I take photos and make videos.",
+  "body": "Most of my work right now is fashion: shoots with models and designers, in studios, hotels and sometimes out on the street. I also shoot college fests, concerts and events. When I travel, I end up photographing old buildings, the ghats, mountains, whatever catches my eye. I edit everything myself, photos and videos.",
+  "available": "If you’ve got a shoot in mind, or just an idea you want to talk through, message me.",
+  "available_link": "Get in touch",
+  "services_label": "Services",
+  "services": [
+   {
+    "name": "Fashion",
+    "text": "Editorials, lookbooks and portfolio shoots for models, designers and small labels."
+   },
+   {
+    "name": "Events",
+    "text": "College fests, concerts and launches. I’ll be in the crowd and next to the stage."
+   },
+   {
+    "name": "Street",
+    "text": "People and everyday life, wherever I am."
+   },
+   {
+    "name": "Architecture & places",
+    "text": "Buildings, heritage sites and landscapes."
+   },
+   {
+    "name": "Video",
+    "text": "Event films, teasers and reels. I can shoot and edit, or just edit your footage."
+   }
+  ],
+  "video_label": "Videography",
+  "video_text": "I shoot and edit event films, teasers and reels, and I also edit footage shot by others.",
+  "video_link": "Watch the films",
+  "edit_label": "The edit",
+  "edit_text": "I edit and colour every photo myself. Drag the line to see the original next to the final."
+ },
+ "contact_page": {
+  "title": "Let’s work together.",
+  "lead": "Tell me about your shoot, event or film — dates, location and what you need. I’ll get back to you personally.",
+  "form_note": "Opens your email app with the message ready to send.",
+  "form_button": "Send",
+  "work_types": [
+   "Fashion",
+   "Event / concert",
+   "Street & documentary",
+   "Architecture & places",
+   "Film / video",
+   "Short-form edit",
+   "Something else"
+  ],
+  "whatsapp_label": "Message on WhatsApp",
+  "whatsapp_note": "The quickest way to reach me."
+ },
+ "notfound": {
+  "title": "This page doesn’t exist.",
+  "text": "It may have moved. Try the homepage or the portfolio instead."
+ },
+ "pictures": {
+  "portrait": "v1796233540/website/rlsbtl6j5ktfonia5igu.jpg",
+  "portrait_crop": "",
+  "before": "v1742964206/Before_wd7ubm.jpg",
+  "after": "v1742964213/After_jahjvd.jpg"
+ }
 }
