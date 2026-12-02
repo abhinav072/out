@@ -163,6 +163,31 @@
     m = modal(card);
   }
 
+  function showUploadSettings(problem) {
+    if (document.querySelector(".ed-upl")) return;
+    var cloud = field("Cloudinary cloud name", { value: cfg.cloud, required: true });
+    var preset = field("Upload preset name (exactly as in Cloudinary, it must be Unsigned)", { value: cfg.preset, required: true });
+    var pass = field("Your edit-mode passphrase (to save this on this device)", { type: "password", autocomplete: "current-password", required: true });
+    var msg = h("div", { class: "ed-msg" }), m;
+    function v(f) { return f.querySelector("input").value.trim(); }
+    var card = h("form", { class: "ed-card ed-upl", onsubmit: function (e) {
+      e.preventDefault(); msg.textContent = "";
+      var rec = null; try { rec = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (er) {}
+      if (!rec) { msg.textContent = "Edit mode isn’t saved on this device. Lock, then set it up again."; return; }
+      decrypt(rec, v(pass)).then(function (c) {
+        c.cloud = v(cloud); c.preset = v(preset);
+        return encrypt(c, v(pass)).then(function (nrec) {
+          try { localStorage.setItem(STORE, JSON.stringify(nrec)); sessionStorage.setItem(SESSION, JSON.stringify(c)); } catch (er) {}
+          cfg = c; m.remove(); say("Upload settings saved. Try the upload again.", "ok");
+        });
+      }).catch(function () { msg.textContent = "That passphrase didn’t unlock it. Try again."; });
+    } }, [h("h2", { text: "Upload settings" }),
+      h("p", { text: problem ? "Cloudinary said: “" + problem + "”. Check the preset name below against Cloudinary → Settings → Upload → Upload presets. It must match exactly (capital letters count) and its Signing mode must be Unsigned." : "The Cloudinary details this device uses for uploading photos and videos." }),
+      cloud, preset, pass, msg,
+      h("div", { class: "ed-row" }, [h("button", { class: "ed-btn pri", type: "submit", text: "Save" }), h("button", { class: "ed-btn", type: "button", text: "Cancel", onclick: function () { m.remove(); } })])]);
+    m = modal(card); setTimeout(function () { preset.querySelector("input").focus(); }, 50);
+  }
+
   function lock() {
     if (isDirty() && !bLock.dataset.sure) { bLock.dataset.sure = "1"; bLock.textContent = "Lock without saving?"; return; }
     try { sessionStorage.removeItem(SESSION); } catch (e) {}
@@ -302,7 +327,11 @@
         x.onload = function () {
           var r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
           if (x.status >= 200 && x.status < 300 && r.public_id) resolve(r);
-          else reject(new Error((r.error && r.error.message) || "Upload failed (" + x.status + "). Check your Cloudinary upload preset."));
+          else {
+            var em = (r.error && r.error.message) || "Upload failed (" + x.status + "). Check your Cloudinary upload preset.";
+            if (/preset|cloud name|unknown api key|must supply api_key/i.test(em)) showUploadSettings(em);
+            reject(new Error(em));
+          }
         };
         x.onerror = function () { reject(new Error("Upload failed — check your connection.")); };
         x.send(fd);
@@ -518,6 +547,7 @@
   function renderSite(body) {
     var c = data["content.json"];
     body.appendChild(h("p", { class: "ed-note", text: "Links and search-engine text that don’t appear as editable text on the page." }));
+    body.appendChild(h("div", { class: "ed-row", style: "margin-bottom:14px" }, [h("button", { class: "ed-btn", type: "button", text: "Upload settings (Cloudinary)", onclick: function () { showUploadSettings(); } })]));
     var URLCHK = function (v) { return /^https:\/\/[^\s]+\.[^\s]+/.test(v); };
     [["contact.instagram", "Instagram link"], ["contact.pinterest", "Pinterest link"], ["contact.facebook", "Facebook link"]].forEach(function (f) {
       var msg = h("div", { class: "ed-msg" });
