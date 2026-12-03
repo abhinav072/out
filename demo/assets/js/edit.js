@@ -58,6 +58,8 @@
     ".ed-body{flex:1;overflow:auto;padding:14px 18px 120px}.ed-note{font-size:13px;color:#6f6a63;margin:0 0 12px}" +
     ".ed-item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #efece7}" +
     ".ed-th{width:64px;height:80px;object-fit:cover;background:#f3f2f0;display:block}.ed-fields{display:grid;gap:8px}" +
+    ".ed-picbtn{position:absolute;z-index:6;top:10px;left:10px;font:500 11px/1 system-ui,sans-serif;letter-spacing:.06em;padding:9px 12px;border-radius:18px;border:0;background:#1b1b1b;color:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}[data-pic=portrait] .ed-picbtn{top:auto;bottom:12px}" +
+    ".ed-pic{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #eee}.ed-pic img{width:96px;height:120px;object-fit:cover;background:#f3f2f0;display:block}" +
     ".ed-fields input,.ed-fields select{font:inherit;font-size:14px;border:0;border-bottom:1px solid #e3dfd8;padding:4px 0;background:transparent;width:100%;color:inherit}" +
     ".ed-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ed-chk{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#6f6a63}.ed-chk label{display:flex;gap:5px;align-items:center;cursor:pointer}" +
     ".ed-mini{font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #d6d1c9;background:#fff;padding:5px 8px;cursor:pointer;color:#1b1b1b}.ed-mini:hover{border-color:#1b1b1b}.ed-mini.danger{color:#b3261e}" +
@@ -161,6 +163,31 @@
     m = modal(card);
   }
 
+  function showUploadSettings(problem) {
+    if (document.querySelector(".ed-upl")) return;
+    var cloud = field("Cloudinary cloud name", { value: cfg.cloud, required: true });
+    var preset = field("Upload preset name (exactly as in Cloudinary, it must be Unsigned)", { value: cfg.preset, required: true });
+    var pass = field("Your edit-mode passphrase (to save this on this device)", { type: "password", autocomplete: "current-password", required: true });
+    var msg = h("div", { class: "ed-msg" }), m;
+    function v(f) { return f.querySelector("input").value.trim(); }
+    var card = h("form", { class: "ed-card ed-upl", onsubmit: function (e) {
+      e.preventDefault(); msg.textContent = "";
+      var rec = null; try { rec = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (er) {}
+      if (!rec) { msg.textContent = "Edit mode isn’t saved on this device. Lock, then set it up again."; return; }
+      decrypt(rec, v(pass)).then(function (c) {
+        c.cloud = v(cloud); c.preset = v(preset);
+        return encrypt(c, v(pass)).then(function (nrec) {
+          try { localStorage.setItem(STORE, JSON.stringify(nrec)); sessionStorage.setItem(SESSION, JSON.stringify(c)); } catch (er) {}
+          cfg = c; m.remove(); say("Upload settings saved. Try the upload again.", "ok");
+        });
+      }).catch(function () { msg.textContent = "That passphrase didn’t unlock it. Try again."; });
+    } }, [h("h2", { text: "Upload settings" }),
+      h("p", { text: problem ? "Cloudinary said: “" + problem + "”. Check the preset name below against Cloudinary → Settings → Upload → Upload presets. It must match exactly (capital letters count) and its Signing mode must be Unsigned." : "The Cloudinary details this device uses for uploading photos and videos." }),
+      cloud, preset, pass, msg,
+      h("div", { class: "ed-row" }, [h("button", { class: "ed-btn pri", type: "submit", text: "Save" }), h("button", { class: "ed-btn", type: "button", text: "Cancel", onclick: function () { m.remove(); } })])]);
+    m = modal(card); setTimeout(function () { preset.querySelector("input").focus(); }, 50);
+  }
+
   function lock() {
     if (isDirty() && !bLock.dataset.sure) { bLock.dataset.sure = "1"; bLock.textContent = "Lock without saving?"; return; }
     try { sessionStorage.removeItem(SESSION); } catch (e) {}
@@ -193,7 +220,7 @@
       return gh("GET", "/repos/" + cfg.repo + "/contents/data/" + f + "?ref=" + encodeURIComponent(cfg.branch)).then(function (r) {
         sha[f] = r.sha; data[f] = JSON.parse(b64dec(r.content)); orig[f] = clone(data[f]);
       });
-    })).then(function () { busy = false; enableText(); say("Click any outlined text to edit it", "ok"); refreshButtons(); })
+    })).then(function () { busy = false; enableText(); enablePics(); say("Click any outlined text to edit it", "ok"); refreshButtons(); })
       .catch(function (err) { busy = false; say(err.message, "err"); refreshButtons(); });
   }
 
@@ -300,7 +327,11 @@
         x.onload = function () {
           var r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
           if (x.status >= 200 && x.status < 300 && r.public_id) resolve(r);
-          else reject(new Error((r.error && r.error.message) || "Upload failed (" + x.status + "). Check your Cloudinary upload preset."));
+          else {
+            var em = (r.error && r.error.message) || "Upload failed (" + x.status + "). Check your Cloudinary upload preset.";
+            if (/preset|cloud name|unknown api key|must supply api_key/i.test(em)) showUploadSettings(em);
+            reject(new Error(em));
+          }
         };
         x.onerror = function () { reject(new Error("Upload failed — check your connection.")); };
         x.send(fd);
@@ -322,7 +353,7 @@
     if (drawer && sameTab) { var ob = drawer.querySelector(".ed-body"); if (ob) keep = ob.scrollTop; }
     if (which) tab = which;
     if (drawer) drawer.remove();
-    var tabs = [["photos", "Photos"], ["films", "Films"], ["shorts", "Short form"], ["site", "Site settings"]];
+    var tabs = [["photos", "Photos"], ["films", "Films"], ["shorts", "Short form"], ["pics", "Page photos"], ["site", "Site settings"]];
     var body = h("div", { class: "ed-body" });
     drawer = h("aside", { class: "ed-drawer", "aria-label": "Photos and videos" }, [
       h("div", { class: "ed-dh" }, [
@@ -332,7 +363,7 @@
         h("button", { class: "ed-btn", type: "button", text: "Close", onclick: function () { drawer.remove(); drawer = null; } })
       ]), body]);
     document.body.appendChild(drawer);
-    ({ photos: renderPhotos, films: renderFilms, shorts: renderShorts, site: renderSite })[tab](body);
+    ({ photos: renderPhotos, films: renderFilms, shorts: renderShorts, pics: renderPics, site: renderSite })[tab](body);
     if (keep) body.scrollTop = keep;
   }
   function changed() { refreshButtons(); }
@@ -472,9 +503,51 @@
   function renderFilms(body) { videoList("films.json", body, true); }
   function renderShorts(body) { videoList("shorts.json", body, false); }
 
+  /* ---------------- page photos: your portrait and the before / after pair ---------------- */
+  var PICDEF = { portrait: "v1770736883/IMG20260109101207.jpg_qc0ach.webp", portrait_crop: "c_crop,w_2304,h_2880,x_0,y_380",
+    before: "v1742964206/Before_wd7ubm.jpg", after: "v1742964213/After_jahjvd.jpg" };
+  function pics() { var c = data["content.json"]; if (!c.pictures) c.pictures = JSON.parse(JSON.stringify(PICDEF)); return c.pictures; }
+  function portraitSrc(size) { var p = pics(); return cld(p.portrait, (p.portrait_crop ? p.portrait_crop + "/" : "") + size + ",c_fill,g_auto,f_auto,q_auto"); }
+  function enablePics() {
+    // a "Change photo" button on the pictures themselves opens the Page photos tab
+    $$("[data-pic]").forEach(function (el) {
+      if (el.querySelector(".ed-picbtn")) return;
+      el.appendChild(h("button", { class: "ed-picbtn", type: "button", text: el.dataset.pic === "portrait" ? "Change photo" : "Change before / after",
+        onclick: function (e) { e.preventDefault(); e.stopPropagation(); openDrawer("pics"); } }));
+    });
+  }
+  function showPicsOnPage() {
+    var p = pics();
+    $$('[data-pic="portrait"] img').forEach(function (i) { i.src = portraitSrc("w_1000,h_1250"); });
+    $$('[data-pic="compare"] img').forEach(function (i) { i.src = cld(i.classList.contains("after") ? p.after : p.before, "f_auto,q_auto,w_1400"); });
+  }
+  function renderPics(body) {
+    var p = pics();
+    body.appendChild(h("p", { class: "ed-note", text: "Photos used on the pages themselves. Replace one, then press Save to publish it." }));
+    function row(key, title, note, thumb) {
+      var prog = h("i");
+      body.appendChild(h("div", { class: "ed-pic" }, [h("img", { src: thumb, alt: "" }), h("div", { class: "ed-fields" }, [
+        h("b", { text: title }), h("span", { class: "ed-note", style: "margin:0", text: note }),
+        h("div", { class: "ed-row" }, [h("button", { class: "ed-btn", type: "button", text: "Replace photo", onclick: function () {
+          pick("image/*").then(function (files) {
+            if (!files[0]) return; say("Uploading " + files[0].name + "…");
+            upload(files[0], "image", prog).then(function (r) {
+              p[key] = "v" + r.version + "/" + r.public_id + "." + r.format;
+              if (key === "portrait") p.portrait_crop = "";          // new portrait: cropped to 4:5 around you automatically
+              changed(); showPicsOnPage(); openDrawer("pics"); say("Uploaded. Press Save to publish it.", "ok");
+            }).catch(function (err) { say(err.message, "err"); });
+          });
+        } })]), h("div", { class: "ed-prog" }, [prog])])]));
+    }
+    row("portrait", "Your portrait", "About page and Google. A tall photo works best; it is cropped to 4:5 around you automatically.", portraitSrc("w_192,h_240"));
+    row("before", "Before (raw photo)", "The unedited photo for the before / after slider on the homepage and the About page.", cld(p.before, "f_auto,q_auto,w_192,h_240,c_fill"));
+    row("after", "After (your edit)", "The same photo after your edit. Use the same size and framing as the Before photo so the slider lines up.", cld(p.after, "f_auto,q_auto,w_192,h_240,c_fill"));
+  }
+
   function renderSite(body) {
     var c = data["content.json"];
     body.appendChild(h("p", { class: "ed-note", text: "Links and search-engine text that don’t appear as editable text on the page." }));
+    body.appendChild(h("div", { class: "ed-row", style: "margin-bottom:14px" }, [h("button", { class: "ed-btn", type: "button", text: "Upload settings (Cloudinary)", onclick: function () { showUploadSettings(); } })]));
     var URLCHK = function (v) { return /^https:\/\/[^\s]+\.[^\s]+/.test(v); };
     [["contact.instagram", "Instagram link"], ["contact.pinterest", "Pinterest link"], ["contact.facebook", "Facebook link"]].forEach(function (f) {
       var msg = h("div", { class: "ed-msg" });
