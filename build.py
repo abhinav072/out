@@ -59,6 +59,21 @@ def lab(cat):
 
 EMAIL, PHONE = get("contact.email"), get("contact.phone")
 
+# "Worked with" strip on the homepage; the names are edited in edit mode (Site settings)
+CLIENTS = C["clients"] if "clients" in C else ["The Kabadiwala", "Mediaroots, Burlingame, California", "Pincode by PhonePe", "PLOT&PIN"]
+
+
+def worked_with():
+    if not CLIENTS:
+        return ""
+    names = "".join(f"<span>{esc(x)}</span>" for x in CLIENTS * 3)  # repeated so a short list still fills wide screens
+    return f'''
+<section class="hsec ww-sec">
+  <div class="shead"><span class="caps">Worked with</span><span class="caps muted">Clients &amp; collaborators</span></div>
+  <div class="ww" aria-label="Worked with: {esc(", ".join(CLIENTS))}"><div class="ww-track"><div class="ww-set">{names}</div><div class="ww-set" aria-hidden="true">{names}</div></div></div>
+</section>
+'''
+
 # pictures chosen in edit mode (Page photos tab): your portrait and the before / after pair
 PIC = C.get("pictures") or {}
 BEFORE = PIC.get("before") or "v1742964206/Before_wd7ubm.jpg"
@@ -255,7 +270,7 @@ def page_home():
   <div class="hfilms">{films}</div>
 </section>
 
-<section class="hsec">
+{worked_with()}<section class="hsec">
   <div class="shead">{ed("home.edit_label", cls="caps")}{ed("home.edit_sub", cls="caps muted")}</div>
   <div class="hedit">
     <div>{ed("home.edit_title", "h2")}{ed("home.edit_body", "p")}</div>

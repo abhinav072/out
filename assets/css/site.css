@@ -789,3 +789,18 @@ html.rt-arrive.rt-go body::before, html.rt-arrive.rt-go body::after { opacity: 0
 .wa-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin: 4px 0 34px; }
 .wa-cta .wa-ic { color: currentColor; }
 .hcta .row { flex-wrap: wrap; justify-content: center; }
+
+/* "Worked with": a slim strip, client names drift slowly from right to left (pauses on hover) */
+.ww-sec .shead { margin-bottom: 0; }
+.ww { position: relative; overflow: hidden; margin: 18px calc(var(--g) * -1) 0; padding: 13px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
+.ww-track { display: flex; width: max-content; animation: ww-move 64s linear infinite; }
+.ww:hover .ww-track { animation-play-state: paused; }
+.ww-set { display: flex; align-items: center; flex: none; }
+.ww-set span { display: inline-flex; align-items: center; white-space: nowrap; font-weight: 400; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: #a29e97; transition: color .5s var(--ease); }
+.ww-set span::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #cdc8c0; margin: 0 clamp(26px, 3vw, 46px); }
+.ww-set span:hover { color: var(--text); }
+@keyframes ww-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .ww { padding: 11px 0; } .ww-set span { font-size: 11px; letter-spacing: .22em; } .ww-track { animation-duration: 52s; } }
+@media (prefers-reduced-motion: reduce) { .ww-track { animation: none; flex-wrap: wrap; width: auto; } .ww-set + .ww-set { display: none; } }

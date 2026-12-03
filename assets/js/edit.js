@@ -563,6 +563,9 @@
      ["videography.shorts_label", "Videography — short-form heading"]].forEach(function (f) {
       body.appendChild(h("div", { class: "ed-f", style: "margin:12px 0 0" }, [h("label", { text: f[1] }), inp(getKey(c, f[0]), function (v) { if (v.trim()) setKey(c, f[0], v.trim()); })]));
     });
+    body.appendChild(h("div", { class: "ed-f", style: "margin:12px 0 0" }, [h("label", { text: "Homepage “Worked with” strip — client names, separated by ; (leave empty to hide it)" }),
+      inp((c.clients || ["The Kabadiwala", "Mediaroots, Burlingame, California", "Pincode by PhonePe", "PLOT&PIN"]).join("; "), function (v) {
+        c.clients = v.split(";").map(function (s) { return s.trim(); }).filter(Boolean); })]));
     body.appendChild(h("div", { class: "ed-f", style: "margin:12px 0 0" }, [h("label", { text: "Contact form — types of work (comma separated)" }),
       inp((c.contact_page.work_types || []).join(", "), function (v) { var l = v.split(",").map(function (s) { return s.trim(); }).filter(Boolean); if (l.length) c.contact_page.work_types = l; })]));
     ["home", "portfolio", "videography", "about", "contact"].forEach(function (pg) {
